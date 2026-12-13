@@ -1,0 +1,958 @@
+<!doctype html><html lang="fr" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101828"><title>MOSTAEM — Gestion complète</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--line:#e5e9f0;--ink:#101828;--muted:#667085;--acc:#556ff6;--danger:#d92d20;--warn:#b54708;--ok:#027a48}*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.side{width:250px;background:#0f172a;color:#e5e7eb;padding:18px 14px;position:fixed;inset:0 auto 0 0;overflow:auto}.brand{font-size:28px;font-weight:800;padding:10px}.brand span{color:#8ea0ff}.brand small{display:block;font-size:12px;color:#94a3b8;margin-top:4px;font-weight:500}.nav{display:grid;gap:5px;margin-top:14px}.nav button{border:0;background:transparent;color:#cbd5e1;text-align:left;padding:11px 12px;border-radius:10px}.nav button:hover,.nav button.active{background:#1e293b;color:#fff}.main{margin-left:250px;flex:1}.top{position:sticky;top:0;z-index:10;background:#ffffffeb;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);height:68px;display:flex;align-items:center;gap:10px;padding:0 18px}.search{flex:1;max-width:650px;border:1px solid var(--line);padding:11px 14px;border-radius:11px;background:#fff}.actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:10px;font-weight:700}.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}.btn.ghost{background:#fff}.btn.danger{background:#fff0f0;border-color:#ffd1d1;color:var(--danger)}.content{display:none;padding:22px}.content.active{display:block}.title{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}.title h1{margin:0 0 5px;font-size:27px}.title p{margin:0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px}.card{padding:16px}.label{font-size:12px;color:var(--muted);font-weight:700}.value{font-size:25px;font-weight:800;margin-top:6px}.sub{font-size:12px;color:var(--muted);margin-top:8px}.ok{color:var(--ok)}.warn{color:var(--warn)}.danger{color:var(--danger)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.panel{overflow:hidden}.panel h3{margin:0;padding:15px 16px;border-bottom:1px solid var(--line);font-size:15px}.panel-body{padding:15px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid #eef1f5;padding:10px;text-align:left;vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.badge{display:inline-block;padding:5px 8px;border-radius:999px;background:#eef2ff;color:#344054;font-size:11px;font-weight:800}.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;font-weight:700;color:var(--muted)}.field input,.field select,.field textarea{border:1px solid #d0d5dd;border-radius:10px;padding:10px;background:#fff}.field textarea{min-height:80px;resize:vertical}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#10182888;display:none;align-items:center;justify-content:center;z-index:100}.modal.open{display:flex}.modal-box{width:min(900px,94vw);max-height:92vh;overflow:auto;background:#fff;border-radius:16px;padding:20px}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.modal-head h2{margin:0}.close{border:0;background:#f2f4f7;border-radius:8px;padding:7px 10px}.hint{font-size:12px;color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted)}.mobile-menu{display:none}.logo-preview{max-width:220px;max-height:80px;border:1px dashed #d0d5dd;border-radius:8px;padding:6px}.doc-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.search-results{position:absolute;top:58px;left:20px;right:20px;max-width:760px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #10182816;display:none;z-index:30}.result{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer}.result:last-child{border-bottom:0}
+#authGate{position:fixed;inset:0;background:#0f172a;display:flex;align-items:center;justify-content:center;z-index:300;padding:18px}.auth-card{width:min(420px,100%);background:#fff;border-radius:16px;padding:24px;box-shadow:0 20px 50px #00000040}.auth-card h2{margin:0 0 6px;font-size:22px}.auth-card p{margin:0 0 18px;color:var(--muted);font-size:13px}.auth-err{color:var(--danger);font-size:13px;min-height:20px;margin-bottom:10px}
+html[dir="rtl"] .side{inset:0 0 0 auto}html[dir="rtl"] .main{margin-left:0;margin-right:250px}html[dir="rtl"] .actions{margin-left:0;margin-right:auto}html[dir="rtl"] .nav button{text-align:right}html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}@media(max-width:760px){html[dir="rtl"] .main{margin-right:0}}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}}@media(max-width:760px){.side{display:none}.side.open{display:block;z-index:120;width:260px}.main{margin-left:0}.mobile-menu{display:inline-block}.cards{grid-template-columns:1fr 1fr}.form,.doc-settings{grid-template-columns:1fr}.content{padding:14px}.top{padding:0 10px}.search{max-width:none}.title{align-items:stretch;flex-direction:column}.actions .btn{padding:8px}.cards .value{font-size:20px}}
+</style></head><body>
+
+<div id="authGate">
+  <div class="auth-card">
+    <h2>MOSTAEM Cloud</h2>
+    <p>تسجيل الدخول للوصول إلى قاعدة البيانات السحابية. التعديل متاح لحساب الإدارة فقط والباقي للعرض والطباعة.</p>
+    <form id="loginForm" class="form" style="grid-template-columns:1fr">
+      <div class="field"><label>البريد الإلكتروني</label><input id="loginEmail" type="email" required placeholder="admin@example.com"></div>
+      <div class="field"><label>كلمة المرور</label><input id="loginPassword" type="password" required placeholder="••••••••"></div>
+      <div id="authError" class="auth-err"></div>
+      <button id="loginButton" class="btn primary" type="submit">تسجيل الدخول</button>
+    </form>
+  </div>
+</div>
+
+<div class="app" id="mainApp" style="display:none"><aside class="side" id="side"><div class="brand">MOSTAEM<small id="roleLabel">Cloud Sync — Lecture / Admin</small></div><div class="nav" id="nav">
+<button class="active" data-page="dashboard">🏠 <span data-i="Dashboard">Dashboard</span></button><button data-page="clients">👥 <span data-i="Clients">Clients</span></button><button data-page="suppliers">🏢 <span data-i="Fournisseurs">Fournisseurs</span></button><button data-page="products">📦 <span data-i="Produits">Produits</span></button><button data-page="offers">💼 <span data-i="Offres">Offres</span></button><button data-page="purchases">🛒 <span data-i="Achats">Achats</span></button><button data-page="receptions">📥 <span data-i="Réception">Réception</span></button><button data-page="production">⚙️ <span data-i="Production">Production</span></button><button data-page="stock">📦 <span data-i="Stock">Stock</span></button><button data-page="delivery">🚚 <span data-i="Livraison">Livraison</span></button><button data-page="invoices">🧾 <span data-i="Factures">Factures</span></button><button data-page="payments">💳 <span data-i="Paiements">Paiements</span></button><button data-page="finance">💰 <span data-i="Finance">Finance</span></button><button data-page="reports">📊 <span data-i="Rapports">Rapports</span></button><button data-page="settings">⚙️ <span data-i="Paramètres">Paramètres</span></button>
+</div></aside><main class="main"><header class="top"><button class="btn ghost mobile-menu" onclick="toggleSide()">☰</button><div style="position:relative;flex:1"><input id="globalSearch" class="search" placeholder="⌕ Rechercher client, produit, facture..."><div id="searchResults" class="search-results"></div></div><div class="actions"><span class="badge" id="cloudStatus">● Cloud</span><button class="btn ghost" id="langBtn">العربية</button><button class="btn ghost" onclick="logout()">Sortir</button></div></header>
+
+<section id="dashboard" class="content active"><div class="title"><div><h1>Dashboard</h1><p>Situation centrale de l'entreprise — toutes les opérations utilisent cette base.</p></div></div><div class="toolbar"><button class="btn primary" onclick="orderModal()">+ Commande</button><button class="btn ghost" onclick="productionModal()">Production</button><button class="btn ghost" onclick="receptionModal()">Réception</button><button class="btn ghost" onclick="paymentModal()">Paiement</button><button class="btn ghost" onclick="expenseModal()">Dépense</button></div><div id="dashCards" class="cards"></div><div class="grid"><div class="panel"><h3>Dernières commandes</h3><div class="panel-body table-wrap"><table><tbody id="recentOrders"></tbody></table></div></div><div class="panel"><h3>Alertes</h3><div id="alerts" class="panel-body"></div></div></div></section>
+<section id="clients" class="content"><div class="title"><div><h1>Clients</h1><p>Fiches, solde, historique et relevé.</p></div><button class="btn primary" onclick="clientModal()">+ Nouveau client</button></div><div class="panel table-wrap"><table><thead><tr><th>Code</th><th>Client</th><th>Téléphone</th><th>Facturé</th><th>Payé</th><th>Solde</th><th>Action</th></tr></thead><tbody id="clientsTable"></tbody></table></div></section>
+<section id="suppliers" class="content"><div class="title"><div><h1>Fournisseurs</h1><p>Fiches, délai et relevé.</p></div><button class="btn primary" onclick="supplierModal()">+ Nouveau fournisseur</button></div><div class="panel table-wrap"><table><thead><tr><th>Code</th><th>Fournisseur</th><th>Téléphone</th><th>Délai</th><th>Dette</th><th>Action</th></tr></thead><tbody id="suppliersTable"></tbody></table></div></section>
+<section id="products" class="content"><div class="title"><div><h1>Produits</h1><p>أدخل أبعاد الصفيحة يدويًا؛ التطبيق لا يحسبها.</p></div><button class="btn primary" onclick="productModal()">+ Nouveau produit</button></div><div class="panel table-wrap"><table><thead><tr><th>Nom</th><th>Client</th><th>Type</th><th>A/B/C</th><th>Dimension la plaque</th><th>Carton</th><th>Prix achat</th><th>Prix vente</th><th>Stock fini</th><th>Action</th></tr></thead><tbody id="productsTable"></tbody></table></div></section>
+
+<section id="offers" class="content"><div class="title"><div><h1>Offres de prix</h1><p>Prix saisi manuellement, produits du client uniquement, document professionnel.</p></div><button class="btn primary" onclick="offerModal()">+ Nouvelle offre</button></div><div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Client</th><th>Total HT</th><th>Statut</th><th>Action</th></tr></thead><tbody id="offersTable"></tbody></table></div></section>
+<section id="purchases" class="content"><div class="title"><div><h1>Achats</h1><p>Le document fournisseur est nommé BON DE COMMANDE et ne montre pas de prix.</p></div><button class="btn primary" onclick="purchaseModal()">+ Bon de commande</button></div><div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Fournisseur</th><th>Quantité</th><th>Action</th></tr></thead><tbody id="purchasesTable"></tbody></table></div></section>
+<section id="receptions" class="content"><div class="title"><div><h1>Réception de carton</h1><p>Commandé / facturé / reçu réellement / écart. Le stock augmente selon le reçu réel.</p></div><button class="btn primary" onclick="receptionModal()">+ Réception</button></div><div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Fournisseur</th><th>Facture</th><th>Transport</th><th>Note</th></tr></thead><tbody id="receptionsTable"></tbody></table></div></section>
+<section id="production" class="content"><div class="title"><div><h1>Production</h1><p>Produit + quantité produite + carton consommé + perte saisie. Aucun motif de perte.</p></div><button class="btn primary" onclick="productionModal()">+ Production</button></div><div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Produit</th><th>Produit fini</th><th>Carton consommé</th><th>Perte</th></tr></thead><tbody id="productionTable"></tbody></table></div></section>
+<section id="stock" class="content"><div class="title"><div><h1>Stock</h1><p>Carton non transformé + produits finis.</p></div></div><div class="grid"><div class="panel table-wrap"><h3>Carton non transformé</h3><table><thead><tr><th>Dimension</th><th>Carton</th><th>Qté</th><th>Coût</th><th>Fournisseur</th></tr></thead><tbody id="rawStock"></tbody></table></div><div class="panel table-wrap"><h3>Produits finis</h3><table><thead><tr><th>Produit</th><th>Qté</th><th>Prix achat</th></tr></thead><tbody id="finishedStock"></tbody></table></div></div></section>
+<section id="delivery" class="content"><div class="title"><div><h1>Livraison</h1><p>Déduction du stock et préparation du bon de livraison.</p></div><button class="btn primary" onclick="deliveryModal()">+ Livraison</button></div><div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Client</th><th>Référence</th><th>Action</th></tr></thead><tbody id="deliveryTable"></tbody></table></div></section>
+<section id="invoices" class="content"><div class="title"><div><h1>Factures</h1><p>Facture professionnelle, Total TTC et montant TTC en toutes lettres.</p></div><button class="btn primary" onclick="directInvoiceModal()">+ Nouvelle facture</button></div><div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Client</th><th>HT</th><th>TVA</th><th>TTC</th><th>Action</th></tr></thead><tbody id="invoicesTable"></tbody></table></div></section>
+<section id="payments" class="content"><div class="title"><div><h1>Paiements</h1><p>Acomptes et paiements partiels, Caisse ou Banque.</p></div><button class="btn primary" onclick="paymentModal()">+ Paiement</button></div><div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Client/Fournisseur</th><th>Montant</th><th>Mode</th><th>Compte</th></tr></thead><tbody id="paymentsTable"></tbody></table></div></section>
+<section id="finance" class="content"><div class="title"><div><h1>Finance</h1><p>Caisse, Banque, dettes, salaires dus, crédits et argent réellement disponible.</p></div></div><div id="financeCards" class="cards"></div><div class="toolbar" style="margin-top:15px"><button class="btn primary" onclick="salaryModal()">Salaires</button><button class="btn ghost" onclick="loanModal()">Nouveau crédit</button><button class="btn ghost" onclick="withdrawalModal()">Retrait personnel</button><button class="btn ghost" onclick="expenseModal()">Dépense</button></div></section>
+<section id="reports" class="content"><div class="title"><div><h1>Rapports</h1><p>Ventes, production, dépenses et commandes les plus importantes.</p></div></div><div id="reportsBox" class="grid"></div></section>
+<section id="settings" class="content"><div class="title"><div><h1>Paramètres</h1><p>Entreprise, documents, langue, utilisateurs et sécurité.</p></div></div><div class="grid"><div class="panel"><h3>Entreprise</h3><div class="panel-body"><div class="form"><div class="field"><label>Nom / raison sociale</label><input id="co_name"></div><div class="field"><label>Téléphone</label><input id="co_phone"></div><div class="field full"><label>Adresse</label><input id="co_address"></div><div class="field"><label>NIF</label><input id="co_nif"></div><div class="field"><label>NIS</label><input id="co_nis"></div><div class="field"><label>RC</label><input id="co_rc"></div><div class="field"><label>AI</label><input id="co_ai"></div><div class="field"><label>TVA par défaut (%)</label><input id="co_tva" type="number"></div></div><br><button class="btn primary" onclick="saveCompany()">Enregistrer</button> <button class="btn" onclick="backupDB()">Télécharger une sauvegarde</button> <button class="btn" onclick="restoreBackup()">Restaurer une sauvegarde</button><input id="restoreFile" type="file" accept="application/json" style="display:none" onchange="restoreBackupFile(event)"></div></div><div class="panel"><h3>Documents</h3><div class="panel-body"><div class="doc-settings"><div class="field full"><label>Logo de l'entreprise</label><input id="logoFile" type="file" accept="image/*" onchange="readLogo(event)"><div id="logoBox"></div></div><div class="field"><label>Position du logo</label><select id="ds_logo_align"><option value="left">Gauche</option><option value="center">Centre</option><option value="right">Droite</option></select></div><div class="field"><label>Taille du logo (px)</label><input id="ds_logo_size" type="number" value="140"></div><div class="field"><label>Alignement titre</label><select id="ds_title_align"><option>left</option><option>center</option><option>right</option></select></div><div class="field"><label>Alignement informations société</label><select id="ds_company_align"><option>left</option><option>center</option><option>right</option></select></div><div class="field"><label>Alignement bloc client</label><select id="ds_client_align"><option>left</option><option>center</option><option>right</option></select></div><div class="field"><label>Footer</label><input id="ds_footer" placeholder="Merci pour votre confiance..."></div><div class="field"><label>Afficher NIF/NIS/RC/AI</label><select id="ds_ids"><option value="1">Oui</option><option value="0">Non</option></select></div><div class="field"><label>Nom du document facture</label><input id="ds_invoice_title" value="FACTURE"></div><div class="field"><label>Nom du document commande</label><input id="ds_po_title" value="BON DE COMMANDE"></div></div><br><button class="btn primary" onclick="saveDocSettings()">Enregistrer le design</button></div></div></div><div class="panel" style="margin-top:14px"><h3>Utilisateurs</h3><div class="panel-body"><div id="usersBox"></div></div></div><div class="panel" style="margin-top:14px"><h3>Journal des opérations</h3><div class="panel-body table-wrap"><table><thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Entité</th><th>Note</th></tr></thead><tbody id="auditTable"></tbody></table></div></div></section>
+</main></div><div id="modal" class="modal"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle"></h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div><div id="toast" style="position:fixed;right:18px;bottom:18px;background:#101828;color:#fff;padding:12px 15px;border-radius:10px;display:none;z-index:400"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const state={
+  lang:localStorage.getItem('gp_lang')||'fr',
+  company:null,
+  doc:{},
+  clients:[],
+  suppliers:[],
+  products:[],
+  orders:[]
+};
+window.canEdit=false;
+
+const emptyDB=()=>({
+  clients:[],suppliers:[],products:[],orders:[],purchase_orders:[],receptions:[],
+  production:[],invoices:[],payments:[],offers:[],deliveries:[],expenses:[],
+  salaries:[],loans:[],withdrawals:[],
+  users:[{id:1,username:'Admin (PckGiaf8pbODerpe99fQ0RS485w1)',role:'manager',active:true}],
+  audit:[],
+  company:{
+    name:'MOSTAEM',phone:'',address:'',nif:'',nis:'',rc:'',ai:'',logo_path:'',
+    invoice_tva_rate:19,
+    document_settings:{
+      invoice_title:'FACTURE',po_title:'BON DE COMMANDE',show_ids:true,
+      logo_size:140,title_align:'center',company_align:'left',client_align:'right',logo_align:'left',footer:''
+    }
+  }
+});
+
+let db=emptyDB();
+const DBKEY='MOSTAEM_LOCAL_DB_V1';
+const statuses=['Nouveau','Carton commandé','En production','Terminé','Livré','Payé'];
+const money=n=>Number(n||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' DA';
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const toast=m=>{const t=$('#toast');if(!t)return;t.textContent=m;t.style.display='block';clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.style.display='none',3200)};
+function closeModal(){$('#modal').classList.remove('open')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+function modal(title,body){$('#modalTitle').textContent=title;$('#modalBody').innerHTML=body;$('#modal').classList.add('open');applyLang()}
+function today(){return new Date().toISOString().slice(0,10)}
+function nextId(arr){return arr.length?Math.max(...arr.map(x=>Number(x.id)||0))+1:1}
+function clientById(id){return db.clients.find(x=>Number(x.id)===Number(id))}
+function supplierById(id){return db.suppliers.find(x=>Number(x.id)===Number(id))}
+function productById(id){return db.products.find(x=>Number(x.id)===Number(id))}
+function productsForCustomer(cid){return db.products.filter(p=>String(p.customer_id)===String(cid)&&!p.archived)}
+function invoiceTotal(i){return (i.items||[]).reduce((s,x)=>s+Number(x.quantity||0)*Number(x.unit_price||0),0)}
+
+function audit(action,entity,note){
+  if(!Array.isArray(db.audit))db.audit=[];
+  db.audit.unshift({id:nextId(db.audit),created_at:new Date().toISOString(),username:window.currentUserEmail||'admin',action,entity,note});
+}
+
+function normalizeDB(){
+  if(!db||typeof db!=='object')db=emptyDB();
+  for(const k of Object.keys(emptyDB())){
+    if(k==='company'){db.company={...emptyDB().company,...(db.company||{})};db.company.document_settings={...emptyDB().company.document_settings,...(db.company.document_settings||{})}}
+    else if(!Array.isArray(db[k]))db[k]=emptyDB()[k];
+  }
+  db.clients.forEach(c=>{
+    c.code=c.code||'CLI-'+String(c.id).padStart(4,'0');
+    c.billed=db.invoices.filter(i=>Number(i.customer_id)===Number(c.id)).reduce((s,i)=>{
+      const ht=invoiceTotal(i);
+      return s+ht+(i.tva_enabled?ht*Number(i.tva_rate||19)/100:0);
+    },0);
+    c.paid=db.payments.filter(p=>p.direction==='in'&&Number(p.client_id)===Number(c.id)).reduce((s,p)=>s+Number(p.amount||0),0);
+    c.balance=c.billed-c.paid;
+  });
+  db.suppliers.forEach(s=>{
+    s.code=s.code||'FOU-'+String(s.id).padStart(4,'0');
+    const billed=db.receptions.filter(r=>Number(r.supplier_id)===Number(s.id)).reduce((sum,r)=>sum+Number(r.total_cost||0),0);
+    const paid=db.payments.filter(p=>p.direction==='out'&&Number(p.supplier_id)===Number(s.id)).reduce((sum,p)=>sum+Number(p.amount||0),0);
+    s.balance=Math.max(0,billed-paid);
+  });
+  localStorage.setItem(DBKEY,JSON.stringify(db));
+}
+
+function persistCloud(){
+  normalizeDB();
+  if(typeof window.__cloudSave==='function')window.__cloudSave(db);
+}
+
+function finishedStockForProduct(pid){
+  const produced=db.production.filter(x=>Number(x.product_id)===Number(pid)).reduce((s,x)=>s+Number(x.quantity_produced||0),0);
+  const delivered=db.deliveries.flatMap(d=>d.items||[]).filter(x=>Number(x.product_id)===Number(pid)).reduce((s,x)=>s+Number(x.quantity||0),0);
+  return produced-delivered;
+}
+
+function getDashboard(){
+  const receiv=db.invoices.reduce((s,i)=>{
+    const ht=invoiceTotal(i);
+    return s+ht+(i.tva_enabled?ht*Number(i.tva_rate||19)/100:0);
+  },0)-db.payments.filter(p=>p.direction==='in').reduce((s,p)=>s+Number(p.amount||0),0);
+
+  const pay=db.receptions.reduce((s,r)=>s+Number(r.total_cost||0),0)-db.payments.filter(p=>p.direction==='out').reduce((s,p)=>s+Number(p.amount||0),0);
+
+  const caisse=db.payments.reduce((s,p)=>s+(p.account==='Caisse'?(p.direction==='in'?1:-1)*Number(p.amount||0):0),0)
+    -db.expenses.filter(x=>x.account==='Caisse').reduce((s,x)=>s+Number(x.amount||0),0)
+    -db.withdrawals.filter(x=>x.account==='Caisse').reduce((s,x)=>s+Number(x.amount||0),0);
+
+  const banque=db.payments.reduce((s,p)=>s+(p.account==='Banque'?(p.direction==='in'?1:-1)*Number(p.amount||0):0),0)
+    -db.expenses.filter(x=>x.account==='Banque').reduce((s,x)=>s+Number(x.amount||0),0)
+    -db.withdrawals.filter(x=>x.account==='Banque').reduce((s,x)=>s+Number(x.amount||0),0);
+
+  const wagesDue=db.salaries.filter(x=>!x.paid).reduce((s,x)=>s+(x.items||[]).reduce((a,i)=>a+Number(i.amount||0),0),0);
+  const loansRem=db.loans.reduce((s,x)=>s+Number(x.remaining_amount||0),0);
+  const stockRaw=db.receptions.reduce((s,r)=>s+Number(r.received_qty||0)*Number(r.unit_cost||0),0);
+  const stockFinished=db.products.filter(p=>!p.archived).reduce((s,p)=>s+Math.max(0,finishedStockForProduct(p.id))*Number(p.purchase_price||0),0);
+  const available=(caisse+banque)-wagesDue-loansRem;
+  const totalSales=db.invoices.reduce((s,i)=>s+invoiceTotal(i),0);
+  const totalExpenses=db.expenses.reduce((s,x)=>s+Number(x.amount||0),0)+db.withdrawals.reduce((s,x)=>s+Number(x.amount||0),0);
+
+  return{
+    available,caisse,banque,
+    receivables:Math.max(0,receiv),
+    supplier_debt:Math.max(0,pay),
+    stock_raw:stockRaw,
+    stock_finished:stockFinished,
+    net_profit:totalSales-totalExpenses,
+    wages_due:wagesDue,
+    loans:loansRem,
+    alerts:[]
+  };
+}
+
+function applyPermissionUI(){
+  const roleEl=$('#roleLabel');
+  if(roleEl)roleEl.textContent=window.canEdit?'Mode Admin — Écriture activée':'Mode Lecture / Impression — Lecture seule';
+  document.querySelectorAll('section .btn.primary, section .btn.danger').forEach(btn=>{
+    const txt=btn.textContent.trim();
+    if(txt.includes('Imprimer')||txt.includes('Relevé')||txt.includes('Télécharger'))return;
+    btn.style.display=window.canEdit?'':'none';
+  });
+}
+
+function requireEdit(){
+  if(!window.canEdit){
+    toast('صلاحية التعديل متاحة لحساب الإدارة فقط');
+    return false;
+  }
+  return true;
+}
+
+const T={fr:{Dashboard:'Dashboard',Clients:'Clients',Fournisseurs:'Fournisseurs',Produits:'Produits',Offres:'Offres',Achats:'Achats',Réception:'Réception',Production:'Production',Stock:'Stock',Livraison:'Livraison',Factures:'Factures',Paiements:'Paiements',Finance:'Finance',Rapports:'Rapports',Paramètres:'Paramètres'},ar:{Dashboard:'لوحة التحكم',Clients:'العملاء',Fournisseurs:'الموردون',Produits:'المنتجات',Offres:'العروض',Achats:'المشتريات',Réception:'الاستلام',Production:'الإنتاج',Stock:'المخزون',Livraison:'التسليم',Factures:'الفواتير',Paiements:'المدفوعات',Finance:'المالية',Rapports:'التقارير',Paramètres:'الإعدادات'}};
+const AR={
+'Dashboard':'لوحة التحكم','Clients':'العملاء','Fournisseurs':'الموردون','Produits':'المنتجات','Offres':'العروض','Achats':'المشتريات','Réception':'الاستلام','Production':'الإنتاج','Stock':'المخزون','Livraison':'التسليم','Factures':'الفواتير','Paiements':'المدفوعات','Finance':'المالية','Rapports':'التقارير','Paramètres':'الإعدادات','Nouveau produit':'منتج جديد','Modifier le produit':'تعديل المنتج','Nom du produit':'اسم المنتج','Type de carton':'نوع الكرتون','Dimension la plaque':'أبعاد الصفيحة',"Prix d'achat":"سعر الشراء",'Prix de vente':'سعر البيع','Enregistrer':'حفظ','Modifier':'تعديل','Supprimer':'حذف','Produit ajouté':'تمت إضافة المنتج','Produit modifié':'تم تعديل المنتج','Produit supprimé':'تم حذف المنتج','Aucun produit':'لا توجد منتجات','A/B/C':'A/B/C','Nom / Société':'الاسم / الشركة','Nom / raison sociale':'الاسم / الشركة','Responsable':'المسؤول','Téléphone':'الهاتف','Adresse':'العنوان','Nouveau client':'عميل جديد','Modifier le client':'تعديل العميل','Client ajouté':'تمت إضافة العميل','Client modifié':'تم تعديل العميل','Client supprimé':'تم حذف العميل','Nouveau fournisseur':'مورد جديد','Modifier le fournisseur':'تعديل المورد','Fournisseur ajouté':'تمت إضافة المورد','Fournisseur modifié':'تم تعديل المورد','Fournisseur supprimé':'تم حذف المورد','Relevé':'كشف الحساب','Date':'التاريخ','Client':'العميل','Fournisseur':'المورد','Quantité':'الكمية','Statut':'الحالة','Action':'العملية','Ouvrir':'فتح','Livrer':'تسليم','Imprimer':'طباعة','Paiement':'الدفع','Paiement enregistré':'تم تسجيل الدفع','Dépense enregistrée':'تم تسجيل المصروف','Salaires enregistrés':'تم تسجيل الأجور','Crédit enregistré':'تم تسجيل القرض','Retrait personnel':'سحب شخصي','Entreprise enregistrée':'تم حفظ بيانات المؤسسة','Aucun client':'لا يوجد عملاء','Aucun fournisseur':'لا يوجد موردون','Aucune commande':'لا توجد طلبات','Aucune facture':'لا توجد فواتير','Aucun paiement':'لا توجد مدفوعات','Aucune réception':'لا توجد عمليات استلام','Aucune production':'لا توجد عمليات إنتاج','Aucune alerte importante':'لا توجد تنبيهات مهمة','Argent réellement disponible':'الأموال المتاحة فعليًا','Caisse':'الصندوق','Banque':'البنك','Liquidités':'السيولة','Clients à recevoir':'مستحقات العملاء','Créances clients':'مستحقات العملاء','Dettes fournisseurs':'ديون الموردين','Salaires dus':'الأجور المستحقة','Crédits restants':'القروض المتبقية','Échéances crédit 30j':'استحقاقات القروض خلال 30 يومًا','Bénéfice net estimé':'الربح الصافي التقديري','Après obligations':'بعد الالتزامات','Liquidité immédiate':'السيولة الفورية','Liquidité bancaire':'السيولة البنكية','À payer':'للدفع','Valeur au coût':'القيمة بالتكلفة','Indicateur de gestion':'مؤشر التسيير','Ventes par produit':'المبيعات حسب المنتج','Ventes par client':'المبيعات حسب العميل','Total':'الإجمالي','Produit':'المنتج','Produit fini':'منتج جاهز','Perte':'الخسارة','Dépenses':'المصاريف','Type':'النوع','Montant':'المبلغ','Compte':'الحساب','Oui':'نعم','Non':'لا','Gauche':'يسار','Centre':'وسط','Droite':'يمين','Aucun logo':'لا يوجد شعار','Documents':'الوثائق','Position du logo':'موضع الشعار','Taille du logo (px)':'حجم الشعار (بكسل)','Alignement titre':'محاذاة العنوان','Alignement informations société':'محاذاة معلومات المؤسسة','Alignement bloc client':'محاذاة معلومات العميل','Footer':'التذييل','Afficher NIF/NIS/RC/AI':'إظهار NIF/NIS/RC/AI','Nom du document facture':'اسم وثيقة الفاتورة','Nom du document commande':'اسم وثيقة الطلب','Enregistrer le design':'حفظ التصميم','Utilisateurs':'المستخدمون','Journal des opérations':'سجل العمليات','Actif':'نشط','Utilisateur':'المستخدم','Mot de passe':'كلمة المرور','Rôle':'الدور','Opérateur':'مشغل','Manager':'مسير','Créer':'إنشاء','Entreprise':'المؤسسة','TVA par défaut (%)':'TVA الافتراضية (%)','Télécharger une sauvegarde':'تحميل نسخة احتياطية','Restaurer une sauvegarde':'استعادة نسخة احتياطية','Rechercher client, produit, facture...':'ابحث عن عميل، منتج، فاتورة...','Sortir':'خروج','Ajouter un produit':'إضافة منتج','Ajouter une ligne':'إضافة سطر','Avec TVA':'مع TVA','Sans TVA':'بدون TVA','Motif':'السبب','Prêteur':'المُقرض','Montant initial':'المبلغ الأصلي','Montant restant':'المبلغ المتبقي','Prochaine échéance':'الاستحقاق القادم','Montant échéance':'مبلغ القسط','Payé maintenant':'مدفوع الآن','Début semaine':'بداية الأسبوع','Fin semaine':'نهاية الأسبوع','Vous saisissez vous-même la dimension. MOSTAEM ne la calcule pas.':'أدخل أبعاد الصفيحة يدويًا. MOSTAEM لا يقوم بحسابها.','Supprimer ce produit ? Son historique sera conservé si nécessaire.':'حذف هذا المنتج؟ سيتم الحفاظ على تاريخه عند الحاجة.','Client / زبون المنتج *':'الزبون الخاص بالمنتج *','— Choisir le client —':'— اختر الزبون —','اختر الزبون الخاص بالمنتج':'اختر الزبون الخاص بالمنتج','أدخل أبعاد الصفيحة':'أدخل أبعاد الصفيحة','Nouvelle facture':'فاتورة جديدة','Créer la facture':'إنشاء الفاتورة','Produit du client':'منتج الزبون','Choisissez le client':'اختر الزبون','Ajoutez un produit de ce client':'أضف منتجًا من منتجات هذا الزبون','Aucun produit pour ce client':'لا توجد منتجات لهذا الزبون'
+};
+
+function translateNode(n){
+  if(n.nodeType===3){
+    const raw=n.nodeValue.trim();
+    if(!raw)return;
+    if(!n.__gpOriginal)n.__gpOriginal=raw;
+    const base=n.__gpOriginal;
+    n.nodeValue=state.lang==='ar'?(AR[base]||base):base;
+  }else if(n.nodeType===1){
+    for(const a of ['placeholder','title','aria-label'])if(n.hasAttribute(a)){
+      const key='gpOrig_'+a;
+      if(!n.dataset[key])n.dataset[key]=n.getAttribute(a);
+      const base=n.dataset[key];
+      n.setAttribute(a,state.lang==='ar'?(AR[base]||base):base);
+    }
+  }
+}
+function applyLang(){
+  document.documentElement.lang=state.lang;
+  document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
+  $('#langBtn').textContent=state.lang==='ar'?'Français':'العربية';
+  $$('[data-i]').forEach(x=>{const k=x.dataset.i;x.textContent=state.lang==='ar'?(T.ar[k]||AR[k]||k):(T.fr[k]||k)});
+  document.querySelectorAll('body *').forEach(el=>{[...el.childNodes].forEach(translateNode)});
+  document.querySelectorAll('input,textarea,select').forEach(translateNode);
+  applyPermissionUI();
+}
+const langObserver=new MutationObserver(ms=>{
+  for(const m of ms)m.addedNodes.forEach(n=>{
+    if(n.nodeType===1){translateNode(n);n.querySelectorAll('*').forEach(x=>[...x.childNodes].forEach(translateNode));[...n.childNodes].forEach(translateNode)}
+    else translateNode(n);
+  });
+});
+langObserver.observe(document.body,{childList:true,subtree:true});
+$('#langBtn').onclick=()=>{
+  state.lang=state.lang==='fr'?'ar':'fr';
+  localStorage.setItem('gp_lang',state.lang);
+  applyLang();
+  go(document.querySelector('.content.active').id);
+  setTimeout(applyLang,200);
+  toast(state.lang==='ar'?'تم تغيير اللغة':'Langue changée');
+};
+
+function toggleSide(){$('#side').classList.toggle('open')}
+function go(page){
+  $$('.content').forEach(x=>x.classList.remove('active'));
+  $('#'+page).classList.add('active');
+  $$('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+  if(innerWidth<760)$('#side').classList.remove('open');
+  loadPage(page);
+}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page)});
+
+async function loadPage(p){
+  normalizeDB();
+  state.company=db.company;
+  state.doc=db.company.document_settings||{};
+  if(p==='dashboard')dashboard();
+  else if(p==='clients')clients();
+  else if(p==='suppliers')suppliers();
+  else if(p==='products')products();
+  else if(p==='offers')offers();
+  else if(p==='purchases')purchases();
+  else if(p==='receptions')receptions();
+  else if(p==='production')productions();
+  else if(p==='stock')stock();
+  else if(p==='delivery')deliveryList();
+  else if(p==='invoices')invoices();
+  else if(p==='payments')payments();
+  else if(p==='finance')finance();
+  else if(p==='reports')reports();
+  else if(p==='settings')settings();
+  applyLang();
+}
+
+function dashboard(){
+  const d=getDashboard();
+  $('#dashCards').innerHTML=[
+    ['Argent réellement disponible',d.available,'Après obligations','ok'],
+    ['Caisse',d.caisse,'Liquidité immédiate',''],
+    ['Banque',d.banque,'Liquidité bancaire',''],
+    ['Clients à recevoir',d.receivables,'Créances','warn'],
+    ['Dettes fournisseurs',d.supplier_debt,'À payer','warn'],
+    ['Stock carton',d.stock_raw,'Valeur au coût',''],
+    ['Stock produits finis',d.stock_finished,'Valeur au coût',''],
+    ['Bénéfice net estimé',d.net_profit,'Indicateur de gestion','ok']
+  ].map(x=>`<div class="card"><div class="label">${x[0]}</div><div class="value">${money(x[1])}</div><div class="sub ${x[3]}">${x[2]}</div></div>`).join('');
+
+  const recent=db.orders.slice(-20).reverse().map(o=>({
+    id:o.id,order_date:o.order_date,client:clientById(o.customer_id)?.name||'',status:o.status
+  }));
+  $('#recentOrders').innerHTML='<tr><th>Date</th><th>Client</th><th>Statut</th><th>Action</th></tr>'+
+    (recent.map(o=>`<tr><td>${o.order_date}</td><td>${esc(o.client)}</td><td><span class="badge">${esc(o.status)}</span></td><td><button class="btn" onclick="orderOpen(${o.id})">Ouvrir</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Aucune commande</td></tr>');
+  $('#alerts').innerHTML=(d.alerts.length?d.alerts:['Aucune alerte importante']).map(x=>`<div style="padding:9px 0;border-bottom:1px solid #eef1f5">${esc(x)}</div>`).join('');
+}
+
+function clients(){
+  state.clients=db.clients.filter(x=>!x.archived);
+  $('#clientsTable').innerHTML=state.clients.map(c=>`<tr><td>${c.code}</td><td><b>${esc(c.name)}</b></td><td>${esc(c.phone||'')}</td><td>${money(c.billed)}</td><td>${money(c.paid)}</td><td class="${c.balance>0?'danger':'ok'}">${money(c.balance)}</td><td><button class="btn" onclick="clientStatement(${c.id})">Relevé</button> <button class="btn" onclick="editClient(${c.id})">Modifier</button> <button class="btn danger" onclick="deleteClient(${c.id})">Supprimer</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Aucun client</td></tr>';
+}
+
+function suppliers(){
+  state.suppliers=db.suppliers.filter(x=>!x.archived);
+  $('#suppliersTable').innerHTML=state.suppliers.map(s=>`<tr><td>${s.code}</td><td><b>${esc(s.name)}</b></td><td>${esc(s.phone||'')}</td><td>${s.payment_term_days||30} j</td><td>${money(s.balance)}</td><td><button class="btn" onclick="supplierStatement(${s.id})">Relevé</button> <button class="btn" onclick="editSupplier(${s.id})">Modifier</button> <button class="btn danger" onclick="deleteSupplier(${s.id})">Supprimer</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Aucun fournisseur</td></tr>';
+}
+
+function products(){
+  state.products=db.products.filter(x=>!x.archived).map(p=>({...p,customer_name:clientById(p.customer_id)?.name||'—',finished_stock:finishedStockForProduct(p.id)}));
+  $('#productsTable').innerHTML=state.products.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.customer_name)}</td><td>${esc(p.type)}</td><td>${p.type==='Caisse'?`${p.a??''} / ${p.b??''} / ${p.c??''}`:'—'}</td><td>${esc(p.sheet_dimension)}</td><td>${esc(p.carton_type||'')}</td><td>${money(p.purchase_price)}</td><td>${money(p.sale_price)}</td><td>${p.finished_stock||0}</td><td><button class="btn" onclick="editProduct(${p.id})">Modifier</button> <button class="btn danger" onclick="deleteProduct(${p.id})">Supprimer</button></td></tr>`).join('')||'<tr><td colspan="10" class="empty">Aucun produit</td></tr>';
+}
+
+function purchases(){
+  const rows=db.purchase_orders.map(x=>({...x,supplier:supplierById(x.supplier_id)?.name||'',qty:(x.items||[]).reduce((s,i)=>s+Number(i.quantity||0),0)}));
+  $('#purchasesTable').innerHTML=rows.map(x=>`<tr><td>${x.order_date}</td><td>${esc(x.supplier)}</td><td>${x.qty}</td><td><button class="btn" onclick="printPO(${x.id})">Imprimer</button> <button class="btn" onclick="receptionModal(${x.id})">Réception</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Aucun bon de commande</td></tr>';
+}
+
+function receptions(){
+  const rows=db.receptions.map(x=>({...x,supplier:supplierById(x.supplier_id)?.name||''}));
+  $('#receptionsTable').innerHTML=rows.map(x=>`<tr><td>${x.receipt_date}</td><td>${esc(x.supplier)}</td><td>${esc(x.supplier_invoice||'')}</td><td>${x.transport_payer==='company'?'Notre entreprise':'Fournisseur'} ${x.transport_cost?money(x.transport_cost):''}</td><td>${esc(x.supplier_delivery_note||'')}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Aucune réception</td></tr>';
+}
+
+function productions(){
+  const rows=db.production.map(x=>({...x,name:productById(x.product_id)?.name||''}));
+  $('#productionTable').innerHTML=rows.map(x=>`<tr><td>${x.date}</td><td>${esc(x.name)}</td><td>${x.quantity_produced}</td><td>${x.carton_consumed}</td><td class="danger">${x.loss||0}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Aucune production</td></tr>';
+}
+
+function stock(){
+  const raw=db.receptions.map(r=>({
+    sheet_dimension:r.items?.[0]?.sheet_dimension||'',
+    carton_type:r.items?.[0]?.carton_type||'',
+    quantity:r.received_qty||0,
+    unit_cost:r.unit_cost||0,
+    supplier:supplierById(r.supplier_id)?.name||''
+  }));
+  const finished=db.products.filter(p=>!p.archived).map(p=>({
+    name:p.name,quantity:finishedStockForProduct(p.id),purchase_price:Number(p.purchase_price||0)
+  }));
+  $('#rawStock').innerHTML=raw.map(x=>`<tr><td>${esc(x.sheet_dimension)}</td><td>${esc(x.carton_type)}</td><td>${x.quantity}</td><td>${money(x.unit_cost)}</td><td>${esc(x.supplier)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Stock carton vide</td></tr>';
+  $('#finishedStock').innerHTML=finished.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.quantity}</td><td>${money(x.purchase_price)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">Stock fini vide</td></tr>';
+}
+
+function deliveryList(){
+  $('#deliveryTable').innerHTML=db.orders.map(o=>`<tr><td>${o.order_date}</td><td>${esc(clientById(o.customer_id)?.name||'')}</td><td>CMD-${String(o.id).padStart(4,'0')}</td><td><button class="btn" onclick="deliveryModal(${o.id})">Livrer</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Aucune commande</td></tr>';
+}
+
+function invoices(){
+  $('#invoicesTable').innerHTML=db.invoices.map(i=>{
+    const ht=invoiceTotal(i);
+    const tva=i.tva_enabled?ht*Number(i.tva_rate||19)/100:0;
+    return`<tr><td>${i.invoice_date}</td><td>${esc(clientById(i.customer_id)?.name||'')}</td><td>${money(ht)}</td><td>${money(tva)}</td><td><b>${money(ht+tva)}</b></td><td><button class="btn" onclick="printInvoice(${i.id})">Imprimer</button></td></tr>`;
+  }).join('')||'<tr><td colspan="6" class="empty">Aucune facture</td></tr>';
+}
+
+function payments(){
+  $('#paymentsTable').innerHTML=db.payments.map(p=>`<tr><td>${p.date}</td><td>${p.direction==='in'?'Client → Entreprise':'Entreprise → Fournisseur'}</td><td>${esc(p.direction==='in'?(clientById(p.client_id)?.name||''):(supplierById(p.supplier_id)?.name||''))}</td><td>${money(p.amount)}</td><td>${esc(p.method)}</td><td>${esc(p.account)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Aucun paiement</td></tr>';
+}
+
+function finance(){
+  const d=getDashboard();
+  $('#financeCards').innerHTML=[
+    ['Caisse',d.caisse],['Banque',d.banque],['Liquidités',d.caisse+d.banque],
+    ['Créances clients',d.receivables],['Dettes fournisseurs',d.supplier_debt],
+    ['Salaires dus',d.wages_due],['Crédits restants',d.loans],
+    ['Échéances crédit 30j',0],['Argent réellement disponible',d.available]
+  ].map((x,i)=>`<div class="card"><div class="label">${x[0]}</div><div class="value">${money(x[1])}</div><div class="sub ${i===8?(d.available<0?'danger':'ok'):''}">${i===8?'Après obligations':''}</div></div>`).join('');
+}
+
+function reports(){
+  const sp={};
+  db.invoices.forEach(i=>(i.items||[]).forEach(it=>{sp[it.product_id]=(sp[it.product_id]||0)+Number(it.quantity||0)*Number(it.unit_price||0)}));
+  const sc={};
+  db.invoices.forEach(i=>{sc[i.customer_id]=(sc[i.customer_id]||0)+invoiceTotal(i)});
+  const expMap=db.expenses.reduce((a,x)=>(a[x.type]=(a[x.type]||0)+Number(x.amount||0),a),{});
+  $('#reportsBox').innerHTML=`
+    <div class="panel"><h3>Ventes par produit</h3><div class="panel-body table-wrap"><table><tr><th>Produit</th><th>Total</th></tr>${Object.entries(sp).map(([k,v])=>`<tr><td>${esc(productById(k)?.name||'')}</td><td>${money(v)}</td></tr>`).join('')}</table></div></div>
+    <div class="panel"><h3>Ventes par client</h3><div class="panel-body table-wrap"><table><tr><th>Client</th><th>Total</th></tr>${Object.entries(sc).map(([k,v])=>`<tr><td>${esc(clientById(k)?.name||'')}</td><td>${money(v)}</td></tr>`).join('')}</table></div></div>
+    <div class="panel"><h3>Production</h3><div class="panel-body table-wrap"><table><tr><th>Produit</th><th>Produit fini</th><th>Perte</th></tr>${db.products.filter(p=>!p.archived).map(p=>`<tr><td>${esc(p.name)}</td><td>${db.production.filter(x=>Number(x.product_id)===Number(p.id)).reduce((s,x)=>s+Number(x.quantity_produced||0),0)}</td><td class="danger">${db.production.filter(x=>Number(x.product_id)===Number(p.id)).reduce((s,x)=>s+Number(x.loss||0),0)}</td></tr>`).join('')}</table></div></div>
+    <div class="panel"><h3>Dépenses</h3><div class="panel-body table-wrap"><table><tr><th>Type</th><th>Total</th></tr>${Object.entries(expMap).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${money(v)}</td></tr>`).join('')}</table></div></div>
+  `;
+}
+
+function settings(){
+  const c=db.company;
+  state.company=c;
+  state.doc=c.document_settings||{};
+  ['name','phone','address','nif','nis','rc','ai'].forEach(k=>$('#co_'+k).value=c[k]||'');
+  $('#co_tva').value=c.invoice_tva_rate||19;
+  const d=state.doc;
+  $('#ds_logo_align').value=d.logo_align||'left';
+  $('#ds_logo_size').value=d.logo_size||140;
+  $('#ds_title_align').value=d.title_align||'center';
+  $('#ds_company_align').value=d.company_align||'left';
+  $('#ds_client_align').value=d.client_align||'right';
+  $('#ds_footer').value=d.footer||'';
+  $('#ds_ids').value=String(d.show_ids===false?0:1);
+  $('#ds_invoice_title').value=d.invoice_title||'FACTURE';
+  $('#ds_po_title').value='BON DE COMMANDE';
+  $('#logoBox').innerHTML=c.logo_path?`<img class="logo-preview" src="${c.logo_path}" onerror="this.style.display='none'">`:'<span class="hint">Aucun logo</span>';
+  $('#usersBox').innerHTML='<table><tr><th>Utilisateur</th><th>Rôle</th><th>Actif</th></tr>'+(db.users||[]).map(x=>`<tr><td>${esc(x.username)}</td><td>${esc(x.role)}</td><td>${x.active?'Oui':'Non'}</td></tr>`).join('')+'</table>';
+  $('#auditTable').innerHTML=(db.audit||[]).map(x=>`<tr><td>${x.created_at}</td><td>${esc(x.username)}</td><td>${esc(x.action)}</td><td>${esc(x.entity)}</td><td>${esc(x.note)}</td></tr>`).join('');
+}
+
+function saveCompany(){
+  if(!requireEdit())return;
+  db.company={
+    ...db.company,
+    name:$('#co_name').value,phone:$('#co_phone').value,address:$('#co_address').value,
+    nif:$('#co_nif').value,nis:$('#co_nis').value,rc:$('#co_rc').value,ai:$('#co_ai').value,
+    invoice_tva_rate:Number($('#co_tva').value||19)
+  };
+  audit('UPDATE','company','Informations entreprise');
+  persistCloud();
+  toast('Entreprise enregistrée');
+}
+
+function readLogo(e){
+  if(!requireEdit())return;
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    db.company.logo_path=rd.result;
+    $('#logoBox').innerHTML=`<img class="logo-preview" src="${rd.result}">`;
+    audit('UPDATE','logo','Logo entreprise');
+    persistCloud();
+    toast('Logo enregistré');
+  };
+  rd.readAsDataURL(f);
+}
+
+function saveDocSettings(){
+  if(!requireEdit())return;
+  db.company.document_settings={
+    ...db.company.document_settings,
+    logo_align:$('#ds_logo_align').value,
+    logo_size:Number($('#ds_logo_size').value||140),
+    title_align:$('#ds_title_align').value,
+    company_align:$('#ds_company_align').value,
+    client_align:$('#ds_client_align').value,
+    footer:$('#ds_footer').value,
+    show_ids:$('#ds_ids').value==='1',
+    invoice_title:$('#ds_invoice_title').value||'FACTURE',
+    po_title:'BON DE COMMANDE'
+  };
+  state.doc=db.company.document_settings;
+  audit('UPDATE','document_settings','Design documents');
+  persistCloud();
+  toast('Design des documents enregistré');
+}
+
+function clientForm(c={}){return `<div class="form"><div class="field"><label>Nom / Société</label><input id="c_name" value="${esc(c.name||'')}"></div><div class="field"><label>Responsable</label><input id="c_resp" value="${esc(c.responsible||'')}"></div><div class="field"><label>Téléphone</label><input id="c_phone" value="${esc(c.phone||'')}"></div><div class="field"><label>Adresse</label><input id="c_addr" value="${esc(c.address||'')}"></div><div class="field"><label>NIF</label><input id="c_nif" value="${esc(c.nif||'')}"></div><div class="field"><label>NIS</label><input id="c_nis" value="${esc(c.nis||'')}"></div><div class="field"><label>RC</label><input id="c_rc" value="${esc(c.rc||'')}"></div><div class="field"><label>AI</label><input id="c_ai" value="${esc(c.ai||'')}"></div><div class="field full"><label>Notes</label><textarea id="c_notes">${esc(c.notes||'')}</textarea></div></div>`}
+function clientModal(){if(!requireEdit())return;modal('Nouveau client',clientForm()+`<br><button class="btn primary" onclick="saveClient()">Enregistrer</button>`)}
+function saveClient(){if(!requireEdit())return;const x={id:nextId(db.clients),name:$('#c_name').value,responsible:$('#c_resp').value,phone:$('#c_phone').value,address:$('#c_addr').value,nif:$('#c_nif').value,nis:$('#c_nis').value,rc:$('#c_rc').value,ai:$('#c_ai').value,notes:$('#c_notes').value,archived:false};db.clients.push(x);audit('CREATE','client',x.name);persistCloud();closeModal();clients();toast('Client ajouté')}
+function editClient(id){if(!requireEdit())return;const c=clientById(id);if(!c)return;modal('Modifier le client',clientForm(c)+`<br><button class="btn primary" onclick="saveClientEdit(${id})">Enregistrer</button>`)}
+function saveClientEdit(id){if(!requireEdit())return;const c=clientById(id);if(!c)return;Object.assign(c,{name:$('#c_name').value,responsible:$('#c_resp').value,phone:$('#c_phone').value,address:$('#c_addr').value,nif:$('#c_nif').value,nis:$('#c_nis').value,rc:$('#c_rc').value,ai:$('#c_ai').value,notes:$('#c_notes').value});audit('UPDATE','client',c.name);persistCloud();closeModal();clients();toast('Client modifié')}
+function deleteClient(id){if(!requireEdit())return;if(!confirm('Supprimer ce client ?'))return;const c=clientById(id);if(c){c.archived=true;audit('DELETE','client',c.name);persistCloud();clients();toast('Client supprimé')}}
+
+function supplierForm(s={}){return `<div class="form"><div class="field"><label>Nom / Société</label><input id="s_name" value="${esc(s.name||'')}"></div><div class="field"><label>Responsable</label><input id="s_resp" value="${esc(s.responsible||'')}"></div><div class="field"><label>Téléphone</label><input id="s_phone" value="${esc(s.phone||'')}"></div><div class="field"><label>Adresse</label><input id="s_addr" value="${esc(s.address||'')}"></div><div class="field"><label>NIF</label><input id="s_nif" value="${esc(s.nif||'')}"></div><div class="field"><label>NIS</label><input id="s_nis" value="${esc(s.nis||'')}"></div><div class="field"><label>RC</label><input id="s_rc" value="${esc(s.rc||'')}"></div><div class="field"><label>AI</label><input id="s_ai" value="${esc(s.ai||'')}"></div><div class="field"><label>Délai (jours)</label><input id="s_term" type="number" value="${s.payment_term_days||30}"></div><div class="field full"><label>Notes</label><textarea id="s_notes">${esc(s.notes||'')}</textarea></div></div>`}
+function supplierModal(){if(!requireEdit())return;modal('Nouveau fournisseur',supplierForm()+`<br><button class="btn primary" onclick="saveSupplier()">Enregistrer</button>`)}
+function saveSupplier(){if(!requireEdit())return;const x={id:nextId(db.suppliers),name:$('#s_name').value,responsible:$('#s_resp').value,phone:$('#s_phone').value,address:$('#s_addr').value,nif:$('#s_nif').value,nis:$('#s_nis').value,rc:$('#s_rc').value,ai:$('#s_ai').value,payment_term_days:Number($('#s_term').value||30),notes:$('#s_notes').value,archived:false};db.suppliers.push(x);audit('CREATE','supplier',x.name);persistCloud();closeModal();suppliers();toast('Fournisseur ajouté')}
+function editSupplier(id){if(!requireEdit())return;const s=supplierById(id);if(!s)return;modal('Modifier le fournisseur',supplierForm(s)+`<br><button class="btn primary" onclick="saveSupplierEdit(${id})">Enregistrer</button>`)}
+function saveSupplierEdit(id){if(!requireEdit())return;const s=supplierById(id);if(!s)return;Object.assign(s,{name:$('#s_name').value,responsible:$('#s_resp').value,phone:$('#s_phone').value,address:$('#s_addr').value,nif:$('#s_nif').value,nis:$('#s_nis').value,rc:$('#s_rc').value,ai:$('#s_ai').value,payment_term_days:Number($('#s_term').value||30),notes:$('#s_notes').value});audit('UPDATE','supplier',s.name);persistCloud();closeModal();suppliers();toast('Fournisseur modifié')}
+function deleteSupplier(id){if(!requireEdit())return;if(!confirm('Supprimer ce fournisseur ?'))return;const s=supplierById(id);if(s){s.archived=true;audit('DELETE','supplier',s.name);persistCloud();suppliers();toast('Fournisseur supprimé')}}
+
+function toggleProdType(){const t=$('#p_type')?.value;const box=$('#p_abc');if(box)box.style.display=t==='Caisse'?'grid':'none'}
+function productForm(p={}){
+  const t=p.type||'Caisse';
+  const activeClients=db.clients.filter(x=>!x.archived);
+  const clientOpts=activeClients.map(c=>`<option value="${c.id}" ${Number(p.customer_id)===Number(c.id)?'selected':''}>${esc(c.name)}</option>`).join('');
+  return `<div class="form"><div class="field"><label>Client / زبون المنتج *</label><select id="p_customer"><option value="">— Choisir le client —</option>${clientOpts}</select></div><div class="field"><label>Nom du produit</label><input id="p_name" value="${esc(p.name||'')}"></div><div class="field"><label>Type</label><select id="p_type" onchange="toggleProdType()"><option ${t==='Caisse'?'selected':''}>Caisse</option><option ${t==='Barquette'?'selected':''}>Barquette</option></select></div><div id="p_abc" class="full form"><div class="field"><label>A — Longueur</label><input id="p_a" type="number" value="${p.a??''}"></div><div class="field"><label>B — Largeur</label><input id="p_b" type="number" value="${p.b??''}"></div><div class="field"><label>C — Hauteur</label><input id="p_c" type="number" value="${p.c??''}"></div></div><div class="field full"><label>Dimension la plaque *</label><input id="p_sheet" value="${esc(p.sheet_dimension||'')}"><div class="hint">Vous saisissez vous-même la dimension. MOSTAEM ne la calcule pas.</div></div><div class="field"><label>Type de carton</label><input id="p_carton" value="${esc(p.carton_type||'')}"></div><div class="field"><label>Prix d'achat</label><input id="p_buy" type="number" value="${p.purchase_price??''}"></div><div class="field"><label>Prix de vente</label><input id="p_sell" type="number" value="${p.sale_price??''}"></div></div><br><button class="btn primary" onclick="${p.id?`saveProductEdit(${p.id})`:'saveProduct()'}">Enregistrer</button>`;
+}
+function productModal(){if(!requireEdit())return;if(!db.clients.filter(x=>!x.archived).length)return toast('Ajoutez d’abord un client');modal('Nouveau produit',productForm());toggleProdType()}
+function editProduct(id){if(!requireEdit())return;const p=productById(id);if(p){modal('Modifier le produit',productForm(p));toggleProdType()}}
+function saveProduct(){
+  if(!requireEdit())return;
+  const b={customer_id:$('#p_customer').value,name:$('#p_name').value,type:$('#p_type').value,a:$('#p_a').value,b:$('#p_b').value,c:$('#p_c').value,sheet_dimension:$('#p_sheet').value,carton_type:$('#p_carton').value,purchase_price:$('#p_buy').value,sale_price:$('#p_sell').value};
+  if(!b.customer_id)return toast('اختر الزبون الخاص بالمنتج');
+  if(!b.sheet_dimension)return toast('أدخل أبعاد الصفيحة');
+  const x={...b,id:nextId(db.products),archived:false};
+  db.products.push(x);audit('CREATE','product',x.name);persistCloud();closeModal();products();toast('Produit ajouté');
+}
+function saveProductEdit(id){
+  if(!requireEdit())return;
+  const p=productById(id);if(!p)return;
+  const b={customer_id:$('#p_customer').value,name:$('#p_name').value,type:$('#p_type').value,a:$('#p_a').value,b:$('#p_b').value,c:$('#p_c').value,sheet_dimension:$('#p_sheet').value,carton_type:$('#p_carton').value,purchase_price:$('#p_buy').value,sale_price:$('#p_sell').value};
+  if(!b.customer_id)return toast('اختر الزبون الخاص بالمنتج');
+  if(!b.sheet_dimension)return toast('أدخل أبعاد الصفيحة');
+  Object.assign(p,b);audit('UPDATE','product',p.name);persistCloud();closeModal();products();toast('Produit modifié');
+}
+function deleteProduct(id){if(!requireEdit())return;if(!confirm('Supprimer ce produit ?'))return;const p=productById(id);if(p){p.archived=true;audit('DELETE','product',p.name);persistCloud();products();toast('Produit supprimé')}}
+
+function orderModal(){
+  if(!requireEdit())return;
+  const cs=db.clients.filter(x=>!x.archived);
+  const ps=db.products.filter(x=>!x.archived);
+  if(!cs.length||!ps.length)return toast('Ajoutez client et produit d’abord');
+  modal('Nouvelle commande',`<div class="form"><div class="field"><label>Client</label><select id="o_client">${cs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div><div class="field"><label>Date</label><input id="o_date" type="date" value="${today()}"></div><div class="field"><label>Statut</label><select id="o_status">${statuses.map(s=>`<option>${s}</option>`).join('')}</select></div><div class="field"><label>Exception dette</label><select id="o_exc"><option value="0">Non</option><option value="1">Oui</option></select></div><div class="field full"><label>Notes</label><textarea id="o_notes"></textarea></div></div><div style="margin-top:15px"><h3>Lignes de commande</h3><div id="orderLines"></div><button class="btn" onclick="addOrderLine()">+ Ajouter un produit</button></div><br><button class="btn primary" onclick="saveOrder()">Créer la commande</button>`);
+  addOrderLine();
+}
+function addOrderLine(){
+  const ps=db.products.filter(x=>!x.archived);
+  const row=document.createElement('div');row.className='panel';row.style.marginTop='10px';
+  row.innerHTML=`<div class="panel-body"><div class="form"><div class="field"><label>Produit</label><select class="ol_prod">${ps.map(p=>`<option value="${p.id}">${esc(p.name)} — ${esc(p.sheet_dimension)}</option>`).join('')}</select></div><div class="field"><label>Quantité</label><input class="ol_qty" type="number" value="1"></div><div class="field"><label>Prix de vente</label><input class="ol_price" type="number"></div><div class="field"><label>Quantité d'origine</label><input class="ol_orig" type="number" value="1"></div><div class="field full"><label>Modifier pour cette commande (facultatif)</label><textarea class="ol_mod" placeholder='Ex: {"carton_type":"BC"}'></textarea></div></div><br><button class="btn danger" onclick="this.closest('.panel').remove()">Supprimer la ligne</button></div>`;
+  const sel=row.querySelector('.ol_prod');
+  sel.addEventListener('change',()=>{const p=productById(sel.value);if(p)row.querySelector('.ol_price').value=p.sale_price||0});
+  $('#orderLines').appendChild(row);
+  sel.dispatchEvent(new Event('change'));
+}
+function saveOrder(){
+  if(!requireEdit())return;
+  let invalid=false;
+  const items=$$('.ol_prod').map((p,idx)=>{
+    const row=p.closest('.panel');
+    let mod=null;
+    const rawMod=row.querySelector('.ol_mod').value.trim();
+    if(rawMod){try{mod=JSON.parse(rawMod)}catch{toast('JSON invalide');invalid=true}}
+    return{id:idx+1,product_id:Number(p.value),quantity:Number(row.querySelector('.ol_qty').value||0),original_quantity:Number(row.querySelector('.ol_orig').value||0),sale_price:Number(row.querySelector('.ol_price').value||0),modified_config:mod};
+  });
+  if(invalid)return;
+  if(!items.length)return toast('Ajoutez au moins un produit');
+  const x={id:nextId(db.orders),customer_id:Number($('#o_client').value),order_date:$('#o_date').value,status:$('#o_status').value,debt_exception:$('#o_exc').value==='1',notes:$('#o_notes').value,items};
+  db.orders.push(x);audit('CREATE','order','CMD-'+x.id);persistCloud();closeModal();dashboard();toast('Commande créée');
+}
+function orderOpen(id){
+  const o=db.orders.find(x=>Number(x.id)===Number(id));
+  if(!o)return toast('Commande introuvable');
+  const c=clientById(o.customer_id)||{};
+  const items=(o.items||[]).map((i,idx)=>({...i,id:i.id||(idx+1),name:productById(i.product_id)?.name||''}));
+  modal('Commande CMD-'+String(id).padStart(4,'0'),`<p><b>Client:</b> ${esc(c.name||'')} — ${esc(c.phone||'')}</p><table><tr><th>Produit</th><th>Qté</th><th>Qté origine</th><th>Prix</th></tr>${items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.quantity}</td><td>${i.original_quantity||i.quantity}</td><td>${money(i.sale_price)}</td></tr>`).join('')}</table><br><div class="form"><div class="field"><label>Changer le statut</label><select id="os_${id}">${statuses.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></div></div><br><button class="btn primary" onclick="setOrderStatus(${id})">Enregistrer statut</button> <button class="btn" onclick="deliveryModal(${id})">Bon de livraison</button> <button class="btn" onclick="invoiceModal(${id})">Facture</button>`);
+}
+function setOrderStatus(id){if(!requireEdit())return;const o=db.orders.find(x=>Number(x.id)===Number(id));if(!o)return;o.status=$('#os_'+id).value;audit('UPDATE','order','Statut CMD-'+id);persistCloud();closeModal();dashboard();toast('Statut mis à jour')}
+
+function purchaseModal(){
+  if(!requireEdit())return;
+  const ss=db.suppliers.filter(x=>!x.archived);
+  const ps=db.products.filter(x=>!x.archived);
+  if(!ss.length||!ps.length)return toast('Ajoutez fournisseur et produit d’abord');
+  modal('BON DE COMMANDE',`<div class="form"><div class="field"><label>Fournisseur</label><select id="po_supplier">${ss.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label>Date</label><input id="po_date" type="date" value="${today()}"></div></div><div style="margin-top:14px" id="poLines"></div><button class="btn" onclick="addPOLine()">+ Ajouter une ligne</button><br><br><button class="btn primary" onclick="savePO()">Enregistrer le bon de commande</button>`);
+  addPOLine();
+}
+function addPOLine(){
+  const ps=db.products.filter(x=>!x.archived);
+  const d=document.createElement('div');d.className='panel';d.style.marginTop='10px';
+  d.innerHTML=`<div class="panel-body"><div class="form"><div class="field"><label>Produit</label><select class="po_prod">${ps.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div><div class="field"><label>Dimension la plaque</label><input class="po_sheet"></div><div class="field"><label>Type de carton</label><input class="po_carton"></div><div class="field"><label>Quantité</label><input class="po_qty" type="number" value="1"></div></div><br><button class="btn danger" onclick="this.closest('.panel').remove()">Supprimer</button></div>`;
+  const s=d.querySelector('.po_prod');
+  const fill=()=>{const p=productById(s.value);d.querySelector('.po_sheet').value=p?.sheet_dimension||'';d.querySelector('.po_carton').value=p?.carton_type||''};
+  s.onchange=fill;$('#poLines').appendChild(d);fill();
+}
+function savePO(){
+  if(!requireEdit())return;
+  const items=$$('.po_prod').map((p,idx)=>{const r=p.closest('.panel');return{id:idx+1,product_id:Number(p.value),sheet_dimension:r.querySelector('.po_sheet').value,carton_type:r.querySelector('.po_carton').value,quantity:Number(r.querySelector('.po_qty').value||0)}});
+  const x={id:nextId(db.purchase_orders),supplier_id:Number($('#po_supplier').value),order_date:$('#po_date').value,items};
+  db.purchase_orders.push(x);audit('CREATE','purchase_order','BC-'+x.id);persistCloud();closeModal();purchases();toast('Bon de commande enregistré');
+}
+
+function receptionModal(poid){
+  if(!requireEdit())return;
+  const po=poid?db.purchase_orders.find(x=>Number(x.id)===Number(poid)):db.purchase_orders[db.purchase_orders.length-1];
+  if(!po)return toast('Aucun bon de commande');
+  const sup=supplierById(po.supplier_id)||{};
+  const item=po.items?.[0]||{id:1,quantity:0,sheet_dimension:'',carton_type:''};
+  modal('Réception de carton',`<p><b>Fournisseur:</b> ${esc(sup.name||'')}</p><div class="form"><div class="field"><label>Date</label><input id="r_date" type="date" value="${today()}"></div><div class="field"><label>Quantité commandée</label><input id="r_ordered" readonly value="${item.quantity}"></div><div class="field"><label>Quantité facturée</label><input id="r_invoiced" type="number" value="${item.quantity}"></div><div class="field"><label>Quantité reçue réellement</label><input id="r_received" type="number" value="${item.quantity}"></div><div class="field"><label>Prix d'achat unitaire</label><input id="r_cost" type="number" value="0"></div><div class="field"><label>Facture fournisseur</label><input id="r_inv"></div><div class="field"><label>Bon de livraison fournisseur</label><input id="r_bl"></div><div class="field"><label>Transport à la charge de</label><select id="r_transport"><option value="supplier">Fournisseur</option><option value="company">Notre entreprise</option></select></div><div class="field"><label>Coût transport</label><input id="r_transport_cost" type="number" value="0"></div><div class="field"><label>Compte transport</label><select id="r_transport_account"><option>Caisse</option><option>Banque</option></select></div></div><br><button class="btn primary" onclick="saveReception(${po.id},${item.id||1})">Valider</button>`);
+}
+function saveReception(poId,piId){
+  if(!requireEdit())return;
+  const po=db.purchase_orders.find(x=>Number(x.id)===Number(poId));
+  const poItem=po?.items?.[0]||{};
+  const received=Number($('#r_received').value||0);
+  const cost=Number($('#r_cost').value||0);
+  const x={
+    id:nextId(db.receptions),purchase_order_id:poId,supplier_id:po?.supplier_id,
+    receipt_date:$('#r_date').value,supplier_invoice:$('#r_inv').value,supplier_delivery_note:$('#r_bl').value,
+    transport_payer:$('#r_transport').value,transport_cost:Number($('#r_transport_cost').value||0),transport_account:$('#r_transport_account').value,
+    received_qty:received,unit_cost:cost,total_cost:received*cost,
+    items:[{purchase_item_id:piId,sheet_dimension:poItem.sheet_dimension||'',carton_type:poItem.carton_type||'',invoiced_qty:Number($('#r_invoiced').value||0),received_qty:received,unit_cost:cost}]
+  };
+  db.receptions.push(x);audit('CREATE','reception','REC-'+x.id);persistCloud();closeModal();receptions();stock();toast(`Réception enregistrée — écart ${received-Number($('#r_ordered').value)}`);
+}
+
+function productionModal(){
+  if(!requireEdit())return;
+  const ps=db.products.filter(x=>!x.archived);
+  if(!ps.length)return toast('Ajoutez un produit d’abord');
+  modal('Nouvelle production',`<div class="form"><div class="field"><label>Produit</label><select id="pr_product">${ps.map(p=>`<option value="${p.id}">${esc(p.name)} — ${esc(p.sheet_dimension)}</option>`).join('')}</select></div><div class="field"><label>Date</label><input id="pr_date" type="date" value="${today()}"></div><div class="field"><label>Quantité produite (pièces)</label><input id="pr_qty" type="number" min="0"></div><div class="field"><label>Carton consommé</label><input id="pr_used" type="number" min="0"></div><div class="field"><label>Perte carton</label><input id="pr_loss" type="number" min="0" value="0"></div></div><br><button class="btn primary" onclick="saveProduction()">Enregistrer</button>`);
+}
+function saveProduction(){
+  if(!requireEdit())return;
+  const x={id:nextId(db.production),product_id:Number($('#pr_product').value),date:$('#pr_date').value,quantity_produced:Number($('#pr_qty').value||0),carton_consumed:Number($('#pr_used').value||0),loss:Number($('#pr_loss').value||0)};
+  db.production.push(x);audit('CREATE','production','PRD-'+x.id);persistCloud();closeModal();stock();dashboard();toast('Production enregistrée — perte '+x.loss);
+}
+
+function deliveryModal(orderId){
+  if(!requireEdit())return;
+  const o=orderId?db.orders.find(x=>Number(x.id)===Number(orderId)):db.orders.find(x=>x.status!=='Livré'&&x.status!=='Payé');
+  if(!o)return toast('Aucune commande à livrer');
+  const c=clientById(o.customer_id)||{};
+  const items=(o.items||[]).map((i,idx)=>({...i,id:i.id||(idx+1),name:productById(i.product_id)?.name||''}));
+  modal('Bon de livraison',`<p><b>Client:</b> ${esc(c.name||'')}</p><table><tr><th>Produit</th><th>Commandé</th><th>À livrer</th></tr>${items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.quantity}</td><td><input class="delqty" data-oi="${i.id}" data-prod="${i.product_id}" data-price="${i.sale_price||0}" value="${i.quantity}" type="number"></td></tr>`).join('')}</table><br><label><input id="del_tva" type="checkbox"> Avec TVA</label> <input id="del_rate" type="number" value="${db.company?.invoice_tva_rate||19}" style="width:80px"> %<br><br><button class="btn primary" onclick="saveDelivery(${o.id})">Créer livraison + facture</button>`);
+}
+function saveDelivery(oid){
+  if(!requireEdit())return;
+  const o=db.orders.find(x=>Number(x.id)===Number(oid));
+  const dItems=$$('.delqty').map(x=>({order_item_id:Number(x.dataset.oi),product_id:Number(x.dataset.prod),quantity:Number(x.value||0),unit_price:Number(x.dataset.price||0)}));
+  const del={id:nextId(db.deliveries),order_id:oid,delivery_date:today(),items:dItems};
+  db.deliveries.push(del);
+  const inv={id:nextId(db.invoices),order_id:oid,customer_id:o?.customer_id,invoice_date:today(),tva_enabled:!!$('#del_tva')?.checked,tva_rate:Number($('#del_rate')?.value||19),items:dItems.map(i=>({product_id:i.product_id,quantity:i.quantity,unit_price:i.unit_price}))};
+  db.invoices.push(inv);
+  if(o)o.status='Livré';
+  audit('CREATE','delivery_invoice','BL-'+del.id+' / FAC-'+inv.id);
+  persistCloud();closeModal();deliveryList();stock();invoices();toast('Livraison + facture enregistrées');printBL(del.id);printInvoice(inv.id);
+}
+
+function offers(){
+  const el=$('#offersTable');if(!el)return;
+  el.innerHTML=db.offers.map(o=>{
+    const ht=(o.items||[]).reduce((s,i)=>s+Number(i.quantity||0)*Number(i.unit_price||0),0);
+    return`<tr><td>${o.offer_date}</td><td>${esc(clientById(o.customer_id)?.name||'')}</td><td>${money(ht)}</td><td>${esc(o.status||'Brouillon')}</td><td><button class="btn" onclick="printOffer(${o.id})">Imprimer</button></td></tr>`;
+  }).join('')||'<tr><td colspan="5" class="empty">Aucune offre</td></tr>';
+}
+function offerModal(){
+  if(!requireEdit())return;
+  const cs=db.clients.filter(x=>!x.archived);
+  if(!cs.length)return toast('Ajoutez d’abord un client');
+  modal('Nouvelle offre de prix',`<div class="form"><div class="field"><label>Client</label><select id="of_client">${cs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div><div class="field"><label>Date</label><input id="of_date" type="date" value="${today()}"></div><div class="field"><label>Valable jusqu'au</label><input id="of_valid" type="date"></div></div><div id="of_lines" style="margin-top:15px"></div><button class="btn" onclick="addOfferLine()">+ Ajouter un produit</button><br><br><label><input id="of_tva" type="checkbox"> Avec TVA</label> <input id="of_rate" type="number" value="${db.company?.invoice_tva_rate||19}" style="width:80px"> %<br><br><button class="btn primary" onclick="saveOffer()">Enregistrer l'offre</button>`);
+  $('#of_client').onchange=refreshOfferProducts;
+  addOfferLine();
+}
+function addOfferLine(){
+  const row=document.createElement('div');row.className='panel';row.style.marginTop='10px';
+  row.innerHTML=`<div class="panel-body"><div class="form"><div class="field"><label>Produit</label><select class="of_prod"></select></div><div class="field"><label>Quantité</label><input class="of_qty" type="number" value="1"></div><div class="field"><label>Prix unitaire</label><input class="of_price" type="number"></div></div><br><button class="btn danger" onclick="this.closest('.panel').remove()">Supprimer</button></div>`;
+  $('#of_lines').appendChild(row);
+  refreshOfferProducts();
+}
+function refreshOfferProducts(){
+  const cid=$('#of_client')?.value;if(!cid)return;
+  const ps=productsForCustomer(cid);
+  $$('.of_prod').forEach(sel=>{
+    sel.innerHTML=ps.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')||'<option value="">Aucun produit pour ce client</option>';
+    sel.onchange=()=>{const p=ps.find(x=>Number(x.id)===Number(sel.value));if(p)sel.closest('.panel').querySelector('.of_price').value=p.sale_price||0};
+    sel.dispatchEvent(new Event('change'));
+  });
+}
+function saveOffer(){
+  if(!requireEdit())return;
+  const items=$$('.of_prod').map(sel=>({product_id:Number(sel.value),quantity:Number(sel.closest('.panel').querySelector('.of_qty').value||0),unit_price:Number(sel.closest('.panel').querySelector('.of_price').value||0)})).filter(x=>x.product_id);
+  if(!items.length)return toast('Ajoutez un produit');
+  const x={id:nextId(db.offers),customer_id:Number($('#of_client').value),offer_date:$('#of_date').value,valid_until:$('#of_valid').value,tva_enabled:$('#of_tva').checked,tva_rate:Number($('#of_rate').value||19),status:'Envoyée',items};
+  db.offers.push(x);audit('CREATE','offer','OFF-'+x.id);persistCloud();closeModal();offers();toast('Offre enregistrée');printOffer(x.id);
+}
+function printOffer(id){
+  const o=db.offers.find(x=>Number(x.id)===Number(id));if(!o)return;
+  const c=db.company;const st=c.document_settings||{};const cli=clientById(o.customer_id)||{};
+  const items=(o.items||[]).map(i=>({...i,name:productById(i.product_id)?.name||''}));
+  const ht=items.reduce((s,i)=>s+Number(i.quantity||0)*Number(i.unit_price||0),0);
+  const tva=o.tva_enabled?ht*Number(o.tva_rate||19)/100:0;const ttc=ht+tva;
+  const body=`<div class="head"><div>${docLogo(c,st)}${docCompany(c,st)}</div><div class="right">Date: ${o.offer_date}<br><b>OFFRE DE PRIX N° ${String(id).padStart(4,'0')}</b><br><br><b>Client :</b> ${esc(cli.name||'')}<br>${esc(cli.address||'')}<br>${esc(cli.phone||'')}</div></div><h1 style="text-align:${st.title_align||'center'}">OFFRE DE PRIX</h1><table><tr><th>DÉSIGNATION</th><th>QUANTITÉ</th><th>PRIX UNITAIRE</th><th>MONTANT</th></tr>${items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.quantity}</td><td>${money(i.unit_price)}</td><td>${money(i.quantity*i.unit_price)}</td></tr>`).join('')}</table><table class="totals"><tr><th>Total HT</th><td>${money(ht)}</td></tr><tr><th>TVA</th><td>${money(tva)}</td></tr><tr><th>Total TTC</th><td><b>${money(ttc)}</b></td></tr></table><div class="footer">${esc(st.footer||'')}</div>`;
+  printHtml('OFFRE DE PRIX',body);
+}
+
+function invoiceModal(oid){
+  if(!requireEdit())return;
+  const o=db.orders.find(x=>Number(x.id)===Number(oid));if(!o)return;
+  const c=clientById(o.customer_id)||{};
+  const items=(o.items||[]).map((i,idx)=>({...i,id:i.id||(idx+1),name:productById(i.product_id)?.name||''}));
+  modal('Nouvelle facture',`<p><b>Client:</b> ${esc(c.name||'')}</p><table><tr><th>Produit</th><th>Qté</th><th>P/U</th></tr>${items.map(i=>`<tr><td>${esc(i.name)}</td><td><input class="invqty" data-oi="${i.id}" data-prod="${i.product_id}" value="${i.quantity}" type="number"></td><td><input class="invprice" data-oi="${i.id}" value="${i.sale_price}" type="number"></td></tr>`).join('')}</table><br><label><input id="inv_tva" type="checkbox"> Avec TVA</label> <input id="inv_rate" type="number" value="${db.company?.invoice_tva_rate||19}" style="width:80px"> %<br><br><button class="btn primary" onclick="saveInvoice(${oid})">Créer la facture</button>`);
+}
+function saveInvoice(oid){
+  if(!requireEdit())return;
+  const o=db.orders.find(x=>Number(x.id)===Number(oid));
+  const items=$$('.invqty').map(q=>({product_id:Number(q.dataset.prod),quantity:Number(q.value||0),unit_price:Number($(`.invprice[data-oi="${q.dataset.oi}"]`).value||0)}));
+  const x={id:nextId(db.invoices),order_id:oid,customer_id:o?.customer_id,invoice_date:today(),tva_enabled:!!$('#inv_tva')?.checked,tva_rate:Number($('#inv_rate')?.value||19),items};
+  db.invoices.push(x);audit('CREATE','invoice','FAC-'+x.id);persistCloud();closeModal();invoices();toast('Facture créée');printInvoice(x.id);
+}
+function directInvoiceModal(){
+  if(!requireEdit())return;
+  const cs=db.clients.filter(x=>!x.archived);
+  if(!cs.length)return toast('Ajoutez d’abord un client');
+  modal('Nouvelle facture',`<div class="form"><div class="field"><label>Client</label><select id="di_client"><option value="">— Choisir —</option>${cs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div><div class="field"><label>Date</label><input id="di_date" type="date" value="${today()}"></div></div><div id="di_lines" style="margin-top:15px"></div><br><label><input id="di_tva" type="checkbox"> Avec TVA</label> <input id="di_rate" type="number" value="${db.company?.invoice_tva_rate||19}" style="width:80px"> %<br><br><button class="btn" onclick="addDirectInvoiceLine()">+ Ajouter un produit</button> <button class="btn primary" onclick="saveDirectInvoice()">Créer la facture</button>`);
+  $('#di_client').onchange=refreshDirectInvoiceProducts;
+  addDirectInvoiceLine();
+}
+function addDirectInvoiceLine(){
+  const row=document.createElement('div');row.className='panel';row.style.marginTop='10px';
+  row.innerHTML=`<div class="panel-body"><div class="form"><div class="field"><label>Produit du client</label><select class="di_prod"><option value="">— Choisir le client d'abord —</option></select></div><div class="field"><label>Quantité</label><input class="di_qty" type="number" value="1"></div><div class="field"><label>Prix unitaire</label><input class="di_price" type="number" value="0"></div></div><br><button class="btn danger" onclick="this.closest('.panel').remove()">Supprimer</button></div>`;
+  $('#di_lines').appendChild(row);
+  refreshDirectInvoiceProducts();
+}
+function refreshDirectInvoiceProducts(){
+  const cid=$('#di_client')?.value;if(!cid)return;
+  const ps=productsForCustomer(cid);
+  $$('.di_prod').forEach(sel=>{
+    const old=sel.value;
+    sel.innerHTML=ps.map(p=>`<option value="${p.id}">${esc(p.name)} — ${esc(p.sheet_dimension)}</option>`).join('')||'<option value="">Aucun produit pour ce client</option>';
+    sel.onchange=()=>{const p=ps.find(x=>Number(x.id)===Number(sel.value));if(p)sel.closest('.panel').querySelector('.di_price').value=p.sale_price||0};
+    if(old)sel.value=old;
+    sel.dispatchEvent(new Event('change'));
+  });
+}
+function saveDirectInvoice(){
+  if(!requireEdit())return;
+  const cid=$('#di_client').value;if(!cid)return toast('Choisissez le client');
+  const items=$$('.di_prod').map(sel=>({product_id:Number(sel.value),quantity:Number(sel.closest('.panel').querySelector('.di_qty').value||0),unit_price:Number(sel.closest('.panel').querySelector('.di_price').value||0)})).filter(x=>x.product_id);
+  if(!items.length)return toast('Ajoutez un produit de ce client');
+  const x={id:nextId(db.invoices),customer_id:Number(cid),invoice_date:$('#di_date').value,tva_enabled:!!$('#di_tva')?.checked,tva_rate:Number($('#di_rate')?.value||19),items};
+  db.invoices.push(x);audit('CREATE','invoice','FAC-'+x.id);persistCloud();closeModal();invoices();toast('Facture créée');printInvoice(x.id);
+}
+
+function clientStatement(id){
+  const c=clientById(id)||{};
+  const rows=[];
+  db.invoices.filter(i=>Number(i.customer_id)===Number(id)).forEach(i=>{
+    const ht=invoiceTotal(i);
+    const total=ht+(i.tva_enabled?ht*Number(i.tva_rate||19)/100:0);
+    rows.push({date:i.invoice_date,ref:'Facture '+i.id,debit:total,credit:0,balance:0,note:''});
+  });
+  db.payments.filter(p=>Number(p.client_id)===Number(id)&&p.direction==='in').forEach(p=>rows.push({date:p.date,ref:'Paiement',debit:0,credit:Number(p.amount||0),balance:0,note:p.note||''}));
+  let bal=0;
+  rows.sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(r=>{bal+=r.debit-r.credit;r.balance=bal});
+  showStatement('RELEVÉ DE COMPTE',c,rows,bal);
+}
+function supplierStatement(id){
+  const s=supplierById(id)||{};
+  const rows=[];
+  db.receptions.filter(r=>Number(r.supplier_id)===Number(id)).forEach(r=>rows.push({date:r.receipt_date,ref:'Réception '+r.id,debit:Number(r.total_cost||0),credit:0,balance:0,note:r.supplier_invoice||''}));
+  db.payments.filter(p=>Number(p.supplier_id)===Number(id)&&p.direction==='out').forEach(p=>rows.push({date:p.date,ref:'Paiement',debit:0,credit:Number(p.amount||0),balance:0,note:p.note||''}));
+  let bal=0;
+  rows.sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(r=>{bal+=r.debit-r.credit;r.balance=bal});
+  showStatement('RELEVÉ DE COMPTE FOURNISSEUR',s,rows,bal);
+}
+function showStatement(title,party,rows,balance){
+  modal(title,`<div class="panel-body"><b>${esc(party.name||'')}</b><br>${esc(party.address||'')}<br>${esc(party.phone||'')}</div><div class="table-wrap"><table><tr><th>Date</th><th>Document</th><th>Débit</th><th>Crédit</th><th>Solde</th><th>Note</th></tr>${rows.map(r=>`<tr><td>${r.date}</td><td>${esc(r.ref)}</td><td>${money(r.debit)}</td><td>${money(r.credit)}</td><td><b>${money(r.balance)}</b></td><td>${esc(r.note)}</td></tr>`).join('')}</table></div><div style="text-align:right;margin-top:15px"><b>Solde final: ${money(balance)}</b></div>`);
+}
+
+function docCompany(c,d){const ids=d.show_ids===false?'':`<br>RC: ${esc(c.rc||'')}<br>NIF: ${esc(c.nif||'')}<br>NIS: ${esc(c.nis||'')}<br>AI: ${esc(c.ai||'')}`;return `<div style="text-align:${d.company_align||'left'}"><b style="font-size:20px">${esc(c.name||'')}</b><br>${esc(c.address||'')}<br>Tél: ${esc(c.phone||'')}${ids}</div>`}
+function docLogo(c,d){return c.logo_path?`<img src="${c.logo_path}" style="max-width:${d.logo_size||140}px;max-height:100px;display:block;margin:0 ${d.logo_align==='right'?'0 0 auto':d.logo_align==='center'?'auto':'auto 0'}">`:''}
+function numberFR(n){n=Math.round(Number(n||0));if(n===0)return'ZÉRO';const u=['','UN','DEUX','TROIS','QUATRE','CINQ','SIX','SEPT','HUIT','NEUF','DIX','ONZE','DOUZE','TREIZE','QUATORZE','QUINZE','SEIZE','DIX-SEPT','DIX-HUIT','DIX-NEUF'],t=['','','VINGT','TRENTE','QUARANTE','CINQUANTE','SOIXANTE'];if(n<20)return u[n];if(n<70){const a=Math.floor(n/10),b=n%10;return t[a]+(b===1?' ET UN':b?' '+u[b]:'')}if(n<80)return n===71?'SOIXANTE ET ONZE':'SOIXANTE-'+numberFR(n-60);if(n<100)return'QUATRE-VINGT'+(n===80?'':'-'+numberFR(n-80));if(n<1000){const h=Math.floor(n/100),r=n%100;return(h===1?'CENT':u[h]+' CENT')+(r?' '+numberFR(r):'')}if(n<1000000){const th=Math.floor(n/1000),r=n%1000;return(th===1?'MILLE':numberFR(th)+' MILLE')+(r?' '+numberFR(r):'')}const m=Math.floor(n/1000000),r=n%1000000;return(m===1?'UN MILLION':numberFR(m)+' MILLIONS')+(r?' '+numberFR(r):'')}
+function printHtml(title,body){const w=window.open('','_blank');if(!w)return toast('Autorisez les fenêtres pop-up pour imprimer');w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4;margin:16mm}body{font-family:Arial,sans-serif;color:#111;font-size:13px}table{width:100%;border-collapse:collapse;margin-top:22px}th,td{border:1px solid #333;padding:9px}th{background:#f3f4f6}.head{display:grid;grid-template-columns:1fr 1fr;gap:25px}.right{text-align:right}.totals{width:360px;margin-left:auto}.words{margin-top:24px;font-weight:700;text-transform:uppercase}.footer{position:fixed;bottom:0;left:0;right:0;text-align:center;color:#667085;font-size:11px}</style></head><body>${body}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function printInvoice(id){
+  const inv=db.invoices.find(x=>Number(x.id)===Number(id));if(!inv)return;
+  const c=db.company;const st=c.document_settings||{};const cli=clientById(inv.customer_id)||{};
+  const items=(inv.items||[]).map(i=>({...i,name:productById(i.product_id)?.name||''}));
+  const ht=items.reduce((s,i)=>s+Number(i.quantity||0)*Number(i.unit_price||0),0);
+  const tva=inv.tva_enabled?ht*Number(inv.tva_rate||19)/100:0;const ttc=ht+tva;
+  const words=numberFR(ttc)+' DINARS ALGÉRIENS';const title=st.invoice_title||'FACTURE';
+  const body=`<div class="head"><div>${docLogo(c,st)}${docCompany(c,st)}</div><div class="right">${esc(inv.invoice_date)}<br><b>${title} N° ${String(inv.id).padStart(4,'0')}/${String(inv.invoice_date||'').slice(0,4)}</b><br><br><b>Client :</b> ${esc(cli.name||'')}<br>${esc(cli.address||'')}<br>Tél: ${esc(cli.phone||'')}</div></div><h1 style="text-align:${st.title_align||'center'};margin:26px 0">${esc(title)}</h1><table><tr><th>DÉSIGNATION</th><th>QUANTITÉ</th><th>PRIX UNITAIRE</th><th>MONTANT HT</th></tr>${items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.quantity}</td><td>${money(i.unit_price)}</td><td>${money(i.quantity*i.unit_price)}</td></tr>`).join('')}</table><table class="totals"><tr><th>Total HT</th><td>${money(ht)}</td></tr><tr><th>TVA</th><td>${money(tva)}</td></tr><tr><th>Total TTC</th><td><b>${money(ttc)}</b></td></tr></table><div class="words">Arrêté la présente facture à la somme de :<br>${words}.</div><div style="margin-top:55px;text-align:right">Signature et cachet</div><div class="footer">${esc(st.footer||'')}</div>`;
+  printHtml(title,body);
+}
+function printPO(id){
+  const po=db.purchase_orders.find(x=>Number(x.id)===Number(id));if(!po)return;
+  const c=db.company;const st=c.document_settings||{};const sup=supplierById(po.supplier_id)||{};
+  const body=`<div class="head"><div>${docLogo(c,st)}${docCompany(c,st)}</div><div class="right">Date: ${po.order_date}<br><b>BON DE COMMANDE N° ${String(id).padStart(4,'0')}</b><br><br><b>Fournisseur :</b> ${esc(sup.name||'')}<br>${esc(sup.address||'')}<br>${esc(sup.phone||'')}</div></div><h1 style="text-align:${st.title_align||'center'}">BON DE COMMANDE</h1><table><tr><th>DÉSIGNATION</th><th>DIMENSION LA PLAQUE</th><th>TYPE DE CARTON</th><th>QUANTITÉ</th></tr>${(po.items||[]).map(i=>`<tr><td>${esc(productById(i.product_id)?.name||'Carton')}</td><td>${esc(i.sheet_dimension||'')}</td><td>${esc(i.carton_type||'')}</td><td>${i.quantity}</td></tr>`).join('')}</table><div style="margin-top:55px;text-align:right">Cachet / Signature</div><div class="footer">${esc(st.footer||'')}</div>`;
+  printHtml('BON DE COMMANDE',body);
+}
+function printBL(deliveryId){
+  const del=db.deliveries.find(x=>Number(x.id)===Number(deliveryId));if(!del)return;
+  const o=db.orders.find(x=>Number(x.id)===Number(del.order_id))||{};
+  const c=db.company;const st=c.document_settings||{};const cli=clientById(o.customer_id)||{};
+  const items=(del.items||[]).map(i=>({...i,name:productById(i.product_id)?.name||''}));
+  const body=`<div class="head"><div>${docLogo(c,st)}${docCompany(c,st)}</div><div style="text-align:${st.client_align||'right'}">Date: ${del.delivery_date}<br><b>BON DE LIVRAISON N° BL-${String(deliveryId).padStart(4,'0')}</b><br><br><b>Client :</b> ${esc(cli.name||'')}<br>${esc(cli.address||'')}<br>Tél: ${esc(cli.phone||'')}</div></div><h1 style="text-align:${st.title_align||'center'}">BON DE LIVRAISON</h1><table><tr><th>DÉSIGNATION</th><th>QUANTITÉ</th></tr>${items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.quantity}</td></tr>`).join('')}</table><div style="margin-top:70px;display:flex;justify-content:space-between"><span>Réceptionné par: __________________</span><span>Signature: __________________</span></div><div class="footer">${esc(st.footer||'')}</div>`;
+  printHtml('BON DE LIVRAISON',body);
+}
+
+function salaryModal(){if(!requireEdit())return;modal('Salaires — semaine',`<div class="form"><div class="field"><label>Début semaine</label><input id="sw1" type="date" value="${today()}"></div><div class="field"><label>Fin semaine</label><input id="sw2" type="date" value="${today()}"></div><div class="field"><label>Compte</label><select id="swa"><option>Caisse</option><option>Banque</option></select></div><div class="field"><label>Payé maintenant</label><select id="swp"><option value="1">Oui</option><option value="0">Non</option></select></div><div class="field full"><label>Travailleurs et montants (Nom=montant;...)</label><input id="swi" placeholder="Ali=2500;Karim=3000"></div></div><br><button class="btn primary" onclick="saveSalary()">Enregistrer</button>`)}
+function saveSalary(){if(!requireEdit())return;const items=$('#swi').value.split(';').filter(Boolean).map(x=>{const [n,a]=x.split('=');return{worker_name:(n||'').trim(),amount:Number(a||0)}});db.salaries.push({id:nextId(db.salaries),week_start:$('#sw1').value,week_end:$('#sw2').value,account:$('#swa').value,paid:$('#swp').value==='1',items});audit('CREATE','salary','Salaires');persistCloud();closeModal();finance();toast('Salaires enregistrés')}
+
+function loanModal(){if(!requireEdit())return;modal('Nouveau crédit',`<div class="form"><div class="field"><label>Prêteur</label><input id="l_lender"></div><div class="field"><label>Montant initial</label><input id="l_orig" type="number"></div><div class="field"><label>Montant restant</label><input id="l_rem" type="number"></div><div class="field"><label>Prochaine échéance</label><input id="l_next" type="date"></div><div class="field"><label>Montant échéance</label><input id="l_inst" type="number"></div><div class="field"><label>Compte d'encaissement</label><select id="l_acc"><option>Banque</option><option>Caisse</option></select></div><div class="field full"><label>Note</label><textarea id="l_note"></textarea></div></div><br><button class="btn primary" onclick="saveLoan()">Enregistrer</button>`)}
+function saveLoan(){if(!requireEdit())return;db.loans.push({id:nextId(db.loans),lender:$('#l_lender').value,original_amount:Number($('#l_orig').value||0),remaining_amount:Number($('#l_rem').value||0),next_due_date:$('#l_next').value,installment_amount:Number($('#l_inst').value||0),account:$('#l_acc').value,note:$('#l_note').value});audit('CREATE','loan','Crédit');persistCloud();closeModal();finance();toast('Crédit enregistré')}
+
+function withdrawalModal(){if(!requireEdit())return;modal('Retrait personnel',`<div class="form"><div class="field"><label>Montant</label><input id="w_amt" type="number"></div><div class="field"><label>Compte</label><select id="w_acc"><option>Caisse</option><option>Banque</option></select></div><div class="field full"><label>Motif</label><textarea id="w_reason"></textarea></div></div><br><button class="btn primary" onclick="saveWithdrawal()">Enregistrer</button>`)}
+function saveWithdrawal(){if(!requireEdit())return;db.withdrawals.push({id:nextId(db.withdrawals),amount:Number($('#w_amt').value||0),account:$('#w_acc').value,reason:$('#w_reason').value,date:today()});audit('CREATE','withdrawal','Retrait');persistCloud();closeModal();finance();toast('Retrait personnel enregistré')}
+
+function expenseModal(){if(!requireEdit())return;modal('Nouvelle dépense',`<div class="form"><div class="field"><label>Type</label><input id="e_type" placeholder="Électricité, loyer, transport..."></div><div class="field"><label>Montant</label><input id="e_amount" type="number"></div><div class="field"><label>Date</label><input id="e_date" type="date" value="${today()}"></div><div class="field"><label>Compte</label><select id="e_account"><option>Caisse</option><option>Banque</option></select></div><div class="field full"><label>Note</label><textarea id="e_note"></textarea></div></div><br><button class="btn primary" onclick="saveExpense()">Enregistrer</button>`)}
+function saveExpense(){if(!requireEdit())return;db.expenses.push({id:nextId(db.expenses),type:$('#e_type').value,amount:Number($('#e_amount').value||0),date:$('#e_date').value,account:$('#e_account').value,note:$('#e_note').value});audit('CREATE','expense','Dépense');persistCloud();closeModal();dashboard();toast('Dépense enregistrée')}
+
+function paymentModal(){
+  if(!requireEdit())return;
+  const cs=db.clients.filter(x=>!x.archived);
+  const ss=db.suppliers.filter(x=>!x.archived);
+  modal('Nouveau paiement',`<div class="form"><div class="field"><label>Type</label><select id="pay_dir" onchange="togglePay()"><option value="in">Client → Entreprise</option><option value="out">Entreprise → Fournisseur</option></select></div><div class="field" id="pay_client_box"><label>Client</label><select id="pay_client">${cs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></div><div class="field" id="pay_supplier_box" style="display:none"><label>Fournisseur</label><select id="pay_supplier">${ss.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('')}</select></div><div class="field"><label>Montant</label><input id="pay_amount" type="number"></div><div class="field"><label>Date</label><input id="pay_date" type="date" value="${today()}"></div><div class="field"><label>Mode</label><select id="pay_method"><option>Espèces</option><option>Virement</option><option>Chèque</option><option>Autre</option></select></div><div class="field"><label>Compte</label><select id="pay_account"><option>Caisse</option><option>Banque</option></select></div><div class="field full"><label>Note</label><textarea id="pay_note"></textarea></div></div><br><button class="btn primary" onclick="savePayment()">Enregistrer</button>`);
+}
+function togglePay(){const out=$('#pay_dir').value==='out';$('#pay_client_box').style.display=out?'none':'grid';$('#pay_supplier_box').style.display=out?'grid':'none'}
+function savePayment(){
+  if(!requireEdit())return;
+  const out=$('#pay_dir').value==='out';
+  db.payments.push({id:nextId(db.payments),direction:$('#pay_dir').value,client_id:out?null:Number($('#pay_client').value),supplier_id:out?Number($('#pay_supplier').value):null,amount:Number($('#pay_amount').value||0),date:$('#pay_date').value,method:$('#pay_method').value,account:$('#pay_account').value,note:$('#pay_note').value});
+  audit('CREATE','payment','Paiement');persistCloud();closeModal();payments();finance();toast('Paiement enregistré');
+}
+
+function backupDB(){
+  normalizeDB();
+  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='MOSTAEM_backup.json';
+  a.click();
+}
+function restoreBackup(){if(!requireEdit())return;$('#restoreFile')?.click()}
+function restoreBackupFile(e){
+  if(!requireEdit())return;
+  const f=e.target.files?.[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const x=JSON.parse(r.result);
+      if(!x||!Array.isArray(x.clients)||!Array.isArray(x.products))throw new Error('Sauvegarde invalide');
+      db=x;persistCloud();toast('Sauvegarde restaurée');loadPage(document.querySelector('.content.active').id);
+    }catch{toast('Sauvegarde invalide')}
+  };
+  r.readAsText(f);
+}
+
+async function logout(){
+  if(typeof window.cloudLogout==='function')await window.cloudLogout();
+}
+
+$('#globalSearch').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase(),box=$('#searchResults');
+  if(!q){box.style.display='none';return}
+  const cs=db.clients.filter(x=>!x.archived&&x.name.toLowerCase().includes(q)).map(x=>({t:'Client',n:x.name,a:()=>go('clients')}));
+  const ss=db.suppliers.filter(x=>!x.archived&&x.name.toLowerCase().includes(q)).map(x=>({t:'Fournisseur',n:x.name,a:()=>go('suppliers')}));
+  const ps=db.products.filter(x=>!x.archived&&x.name.toLowerCase().includes(q)).map(x=>({t:'Produit',n:x.name,a:()=>go('products')}));
+  const is=db.invoices.filter(x=>(clientById(x.customer_id)?.name||'').toLowerCase().includes(q)||String(x.id).includes(q)).map(x=>({t:'Facture',n:`Facture ${x.id} — ${clientById(x.customer_id)?.name||''}`,a:()=>go('invoices')}));
+  const all=[...cs,...ss,...ps,...is].slice(0,12);
+  box.innerHTML=all.length?all.map((x,i)=>`<div class="result" data-i="${i}"><small>${x.t}</small><br><b>${esc(x.n)}</b></div>`).join(''):'<div class="result">Aucun résultat</div>';
+  box.style.display='block';
+  box.querySelectorAll('.result').forEach((r,i)=>{if(all[i])r.onclick=()=>{all[i].a();box.style.display='none';$('#globalSearch').value=''}});
+});
+document.addEventListener('click',e=>{if(!e.target.closest('#globalSearch')&&!e.target.closest('#searchResults'))$('#searchResults').style.display='none'});
+
+applyLang();
+
+window.toggleSide=toggleSide;window.go=go;window.closeModal=closeModal;window.clientModal=clientModal;window.saveClient=saveClient;window.editClient=editClient;window.saveClientEdit=saveClientEdit;window.deleteClient=deleteClient;window.supplierModal=supplierModal;window.saveSupplier=saveSupplier;window.editSupplier=editSupplier;window.saveSupplierEdit=saveSupplierEdit;window.deleteSupplier=deleteSupplier;window.productModal=productModal;window.toggleProdType=toggleProdType;window.saveProduct=saveProduct;window.editProduct=editProduct;window.saveProductEdit=saveProductEdit;window.deleteProduct=deleteProduct;window.orderModal=orderModal;window.addOrderLine=addOrderLine;window.saveOrder=saveOrder;window.orderOpen=orderOpen;window.setOrderStatus=setOrderStatus;window.purchaseModal=purchaseModal;window.addPOLine=addPOLine;window.savePO=savePO;window.printPO=printPO;window.receptionModal=receptionModal;window.saveReception=saveReception;window.productionModal=productionModal;window.saveProduction=saveProduction;window.deliveryModal=deliveryModal;window.saveDelivery=saveDelivery;window.offerModal=offerModal;window.addOfferLine=addOfferLine;window.saveOffer=saveOffer;window.printOffer=printOffer;window.invoiceModal=invoiceModal;window.directInvoiceModal=directInvoiceModal;window.addDirectInvoiceLine=addDirectInvoiceLine;window.saveDirectInvoice=saveDirectInvoice;window.saveInvoice=saveInvoice;window.printInvoice=printInvoice;window.printBL=printBL;window.paymentModal=paymentModal;window.togglePay=togglePay;window.savePayment=savePayment;window.expenseModal=expenseModal;window.saveExpense=saveExpense;window.salaryModal=salaryModal;window.saveSalary=saveSalary;window.loanModal=loanModal;window.saveLoan=saveLoan;window.withdrawalModal=withdrawalModal;window.saveWithdrawal=saveWithdrawal;window.clientStatement=clientStatement;window.supplierStatement=supplierStatement;window.readLogo=readLogo;window.saveDocSettings=saveDocSettings;window.saveCompany=saveCompany;window.logout=logout;window.backupDB=backupDB;window.restoreBackup=restoreBackup;window.restoreBackupFile=restoreBackupFile;
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+  import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCb3HxYRWjDQucQJxwb3kd9jgExl_u-dAI",
+    authDomain: "mosta-emballages-b31b3.firebaseapp.com",
+    projectId: "mosta-emballages-b31b3",
+    storageBucket: "mosta-emballages-b31b3.firebasestorage.app",
+    messagingSenderId: "903266585682",
+    appId: "1:903266585682:web:2eb210768401e71042e38b",
+    measurementId: "G-MG4TXW2D49"
+  };
+
+  const ADMIN_UID = "PckGiaf8pbODerpe99fQ0RS485w1";
+  const app = initializeApp(firebaseConfig);
+  try { getAnalytics(app); } catch (e) {}
+
+  const auth = getAuth(app);
+  const dbCloud = getFirestore(app);
+  const SHARED_DOC = doc(dbCloud, "mostaem_workspace", "main_data");
+
+  let stopWatch = null, saveTimer = null, isWriting = false;
+
+  const gate = document.getElementById('authGate');
+  const main = document.getElementById('mainApp');
+  const errorBox = document.getElementById('authError');
+  const statusBox = document.getElementById('cloudStatus');
+
+  function setStatus(t) { if (statusBox) statusBox.textContent = t; }
+  function showAuthError(e) {
+    if (!errorBox) return;
+    errorBox.textContent = e?.code === 'auth/invalid-credential'
+      ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة.'
+      : e?.code === 'auth/too-many-requests'
+        ? 'محاولات كثيرة. انتظر قليلاً ثم أعد المحاولة.'
+        : (e?.message || 'حدث خطأ في الاتصال.');
+  }
+
+  const loginForm = document.getElementById('loginForm');
+  if (loginForm) {
+    loginForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const b = document.getElementById('loginButton');
+      if (b) { b.disabled = true; b.textContent = 'جارٍ تسجيل الدخول...'; }
+      if (errorBox) errorBox.textContent = '';
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById('loginEmail').value.trim(),
+          document.getElementById('loginPassword').value
+        );
+      } catch (err) {
+        showAuthError(err);
+      } finally {
+        if (b) { b.disabled = false; b.textContent = 'تسجيل الدخول'; }
+      }
+    });
+  }
+
+  window.cloudLogout = () => signOut(auth);
+
+  window.__cloudSave = (data) => {
+    const user = auth.currentUser;
+    if (!user || user.uid !== ADMIN_UID || !window.canEdit) return;
+    clearTimeout(saveTimer);
+    setStatus('● جارٍ الحفظ...');
+    saveTimer = setTimeout(async () => {
+      isWriting = true;
+      try {
+        await setDoc(SHARED_DOC, { data, updatedAt: serverTimestamp(), updatedBy: user.uid }, { merge: true });
+        setStatus('● متصل — متزامن');
+      } catch (err) {
+        setStatus('● خطأ حفظ');
+        console.error(err);
+      } finally {
+        setTimeout(() => { isWriting = false; }, 350);
+      }
+    }, 500);
+  };
+
+  onAuthStateChanged(auth, async user => {
+    if (stopWatch) { stopWatch(); stopWatch = null; }
+    clearTimeout(saveTimer);
+
+    if (!user) {
+      window.canEdit = false;
+      window.currentUserEmail = '';
+      if (gate) gate.style.display = 'flex';
+      if (main) main.style.display = 'none';
+      setStatus('● غير متصل');
+      return;
+    }
+
+    window.currentUserEmail = user.email || user.uid;
+    window.canEdit = (user.uid === ADMIN_UID);
+    if (gate) gate.style.display = 'none';
+    if (main) main.style.display = 'flex';
+    applyPermissionUI();
+    setStatus('● جارٍ التحميل...');
+
+    try {
+      const snap = await getDoc(SHARED_DOC);
+      if (snap.exists() && snap.data()?.data && typeof snap.data().data === 'object') {
+        db = snap.data().data;
+        normalizeDB();
+      } else if (window.canEdit) {
+        normalizeDB();
+        await setDoc(SHARED_DOC, { data: db, updatedAt: serverTimestamp(), updatedBy: user.uid });
+      }
+
+      const activePage = document.querySelector('.content.active')?.id || 'dashboard';
+      await loadPage(activePage);
+      setStatus(window.canEdit ? '● Admin متصل' : '● قراءة فقط');
+
+      stopWatch = onSnapshot(SHARED_DOC, s => {
+        if (isWriting || !s.exists() || !s.data()?.data) return;
+        db = s.data().data;
+        normalizeDB();
+        const active = document.activeElement;
+        const pageNow = document.querySelector('.content.active')?.id || 'dashboard';
+        if (!active || !['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName)) {
+          loadPage(pageNow);
+        }
+        setStatus(window.canEdit ? '● Admin متصل' : '● قراءة فقط');
+      }, err => {
+        setStatus('● خطأ مزامنة');
+        console.error(err);
+      });
+    } catch (err) {
+      setStatus('● خطأ اتصال');
+      console.error(err);
+      toast('تعذر تحميل بيانات Firestore. راجع الاتصال وقواعد الأمان.');
+    }
+  });
+</script>
+</body></html>
